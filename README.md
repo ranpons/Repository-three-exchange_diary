@@ -34,9 +34,28 @@ URLとKEYは厳重に扱うこと。漏洩しないように、注意してく�
 即時交換は`submit_entry_and_match`というデータベース関数が一括で行うため、同時投稿でも同じ日記を二重に交換しません。
 
 
+## AI質問と掘り下げチャット
+
+Hugging Face Inference ProvidersのChat Completion APIを、Next.jsのサーバー側から呼び出します。トークンはブラウザへ渡しません。
+
+- その日の質問がSupabaseにあれば、全員に同じ質問を表示する。
+- なければAIが一つ生成し、`questions`へ保存する。
+- AIが利用できない場合は、固定候補から質問を選んで保存する。
+- 掘り下げチャットは最大6回答で、会話自体はSupabaseへ保存しない。
+- 会話で書いた自分の回答だけを日記本文へ追加できる。
+
+`SUPABASE_SECRET_KEY`と`HUGGINGFACE_API_KEY`はサーバー専用です。
+実値をGitHub、画面、クライアント用コードへ記載しないでください。
+公開前には、掘り下げAPIにもSupabase Authによる利用者確認を追加してください。
+
+
 ## 投稿機能の中心ファイル
-src/app/write/page.tsx          投稿画面の入口
-src/components/DiaryForm.tsx    本文・同意・投稿ボタン
-src/components/ImagePicker.tsx  画像選択とプレビュー
-src/app/write/actions.ts        保存・即時交換の呼び出し
-src/lib/entryValidation.ts      入力制限の共通判定
+src/app/write/page.tsx              投稿画面の入口
+src/components/DiaryForm.tsx        本文・同意・投稿ボタン
+src/components/DiaryAssistant.tsx   AIとの掘り下げ会話
+src/components/ImagePicker.tsx      画像選択とプレビュー
+src/app/write/actions.ts            保存・即時交換の呼び出し
+src/app/api/ai/follow-up/route.ts   AIチャットのサーバーAPI
+src/lib/ai/diaryAssistant.ts        Hugging Face呼び出し
+src/lib/questions/dailyQuestion.ts  日次質問の取得・保存
+src/lib/entryValidation.ts          入力制限の共通判定
