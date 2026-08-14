@@ -27,9 +27,10 @@ Supabaseを動作させていない状態では、自動でローカル確認モ
 bashで「npm run dev」を実行する前に、以下の操作が必要です。
 
 1. `.env.local.example`をコピーして`.env.local`を作る
-2. `.env.local`内にある`SUPABASE_URL`と`SUPABASE_PUBLISHABLE_KEY`を書き換える
+2. `.env.local`内にある`SUPABASE_URL`と`SUPABASE_PUBLISHABLE_KEY`と`SUPABASE_SECRET_KEY`と`HUGGINGFACE_API_KEY`を書き換える
 
-URLとKEYは厳重に扱うこと。漏洩しないように、注意してください。
+URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意してください。
+セキュリティの観点から、GitHub上にURLとKEYは記載しません(直接聞いてください)。
 接続後は投稿時にSupabase Authの利用者IDを取得し、本文をSupabaseの`entries`へ、画像を非公開の`diary-images`へ保存します。
 即時交換は`submit_entry_and_match`というデータベース関数が一括で行うため、同時投稿でも同じ日記を二重に交換しません。
 
