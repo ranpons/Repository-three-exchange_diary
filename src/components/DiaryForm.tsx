@@ -3,6 +3,7 @@
 import { useActionState, useMemo, useRef, useState } from "react";
 
 import { submitDiaryEntry } from "@/app/write/actions";
+import { DiaryAssistant } from "@/components/DiaryAssistant";
 import { ImagePicker } from "@/components/ImagePicker";
 import {
   initialSubmissionState,
@@ -11,10 +12,12 @@ import {
 } from "@/lib/entryValidation";
 
 type DiaryFormProps = {
+  aiAssistantEnabled: boolean;
   demoMode: boolean;
   question: {
     id: string;
     text: string;
+    source: "ai" | "fallback" | "manual";
   };
 };
 
@@ -25,7 +28,11 @@ function createDemoUserId() {
   );
 }
 
-export function DiaryForm({ demoMode, question }: DiaryFormProps) {
+export function DiaryForm({
+  aiAssistantEnabled,
+  demoMode,
+  question,
+}: DiaryFormProps) {
   const [state, formAction, isPending] = useActionState(
     submitDiaryEntry,
     initialSubmissionState,
@@ -107,6 +114,13 @@ export function DiaryForm({ demoMode, question }: DiaryFormProps) {
       <div className="question-block">
         <span className="question-label">TODAY&apos;S QUESTION</span>
         <p className="question-text">{question.text}</p>
+        <p className="question-source">
+          {question.source === "ai"
+            ? "AIが作成した今日の質問"
+            : question.source === "fallback"
+              ? "固定候補から選んだ今日の質問"
+              : "開発用の質問"}
+        </p>
       </div>
 
       <form
@@ -119,6 +133,22 @@ export function DiaryForm({ demoMode, question }: DiaryFormProps) {
         {demoMode && (
           <input ref={demoUserIdRef} name="demoUserId" type="hidden" />
         )}
+
+        <div className="form-section">
+          <DiaryAssistant
+            enabled={aiAssistantEnabled}
+            question={question.text}
+            onUseDraft={(draft) => {
+              setBody((current) =>
+                [current.trim(), draft.trim()]
+                  .filter(Boolean)
+                  .join("\n\n")
+                  .slice(0, MAX_DIARY_CHARACTERS),
+              );
+              resetClientErrors();
+            }}
+          />
+        </div>
 
         <div className="form-section">
           <label className="field-label" htmlFor="diary-body">

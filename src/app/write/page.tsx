@@ -1,17 +1,13 @@
 import { DiaryForm } from "@/components/DiaryForm";
+import { isDiaryAiConfigured } from "@/lib/ai/diaryAssistant";
+import { getDailyQuestion } from "@/lib/questions/dailyQuestion";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-// Question selection is another team's responsibility. Replace this fixture
-// with the currently open question once their table and query are available.
-const developmentQuestion = {
-  id: "11111111-1111-4111-8111-111111111111",
-  text: "今日、心に残ったことを一つだけ教えてください。",
-};
-
-export default function WriteDiaryPage() {
+export default async function WriteDiaryPage() {
   const demoMode = !isSupabaseConfigured();
+  const question = await getDailyQuestion();
 
   return (
     <main className="write-page">
@@ -33,7 +29,17 @@ export default function WriteDiaryPage() {
           </div>
         )}
 
-        <DiaryForm demoMode={demoMode} question={developmentQuestion} />
+        {question.notice && (
+          <div className="setup-banner" role="status">
+            {question.notice}
+          </div>
+        )}
+
+        <DiaryForm
+          aiAssistantEnabled={isDiaryAiConfigured()}
+          demoMode={demoMode}
+          question={question}
+        />
       </div>
     </main>
   );
