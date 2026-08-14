@@ -1,3 +1,4 @@
+import { signOut } from "@/app/login/actions";
 import { DiaryForm } from "@/components/DiaryForm";
 import { isDiaryAiConfigured } from "@/lib/ai/diaryAssistant";
 import { getDailyQuestion } from "@/lib/questions/dailyQuestion";
@@ -18,9 +19,18 @@ export default async function WriteDiaryPage() {
             <h1>ことばの交換日記</h1>
             <p>あなたの日記は、匿名の誰か一人へ渡ります。</p>
           </div>
-          <span className="mode-badge">
-            {demoMode ? "ローカル確認モード" : "投稿受付中"}
-          </span>
+          <div className="write-header-actions">
+            <span className="mode-badge">
+              {demoMode ? "ローカル確認モード" : "投稿受付中"}
+            </span>
+            {!demoMode && (
+              <form action={signOut}>
+                <button className="logout-button" type="submit">
+                  ログアウト
+                </button>
+              </form>
+            )}
+          </div>
         </header>
 
         {demoMode && (
