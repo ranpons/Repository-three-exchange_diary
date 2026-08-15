@@ -31,8 +31,18 @@ bashで「npm run dev」を実行する前に、以下の操作が必要です�
 
 URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意してください。
 セキュリティの観点から、GitHub上にURLとKEYは記載しません(直接聞いてください)。
+**`SUPABASE_URL`の末尾に`/rest/v1/`等のパスを付けないこと。** `@supabase/ssr`のクライアントは渡されたURLに対して`/auth/v1/`や`/rest/v1/`を自動で付け足すため、パス付きで設定すると認証・DB呼び出しが両方とも失敗する。
 接続後は投稿時にSupabase Authの利用者IDを取得し、本文をSupabaseの`entries`へ、画像を非公開の`diary-images`へ保存します。
 即時交換は`submit_entry_and_match`というデータベース関数が一括で行うため、同時投稿でも同じ日記を二重に交換しません。
+
+
+## アカウント作成・ログイン
+
+メール+パスワードでアカウント作成・ログイン・ログアウトができます。表示名はSupabase Authの`user_metadata`に保存し、本名は持ちません。
+
+- `/write`は未ログインだとアクセスできず、`/login`へ自動リダイレクトされます(`src/proxy.ts`、Next.js 16の Proxy 機能)
+- Supabaseダッシュボード > Authentication > Sign In / Providers > Email で「Confirm email」をOFFにしてください。ONのままだとサインアップ直後にログイン状態にならず、確認メールを待つ必要があります(デモ用途のため今回は省略する方針)
+- Supabase無料枠のデフォルトSMTPはメール送信のレート制限が厳しいため、短時間に何度もサインアップを試すと`email rate limit exceeded`エラーになることがあります(実装の不具合ではありません)
 
 
 ## AI質問と掘り下げチャット
@@ -47,8 +57,18 @@ Hugging Face Inference ProvidersのChat Completion APIを、Next.jsのサーバ�
 
 `SUPABASE_SECRET_KEY`と`HUGGINGFACE_API_KEY`はサーバー専用です。
 実値をGitHub、画面、クライアント用コードへ記載しないでください。
-公開前には、掘り下げAPIにもSupabase Authによる利用者確認を追加してください。
+掘り下げAPI(`/api/ai/follow-up`)はSupabase Authによる利用者確認を追加済みです(ローカル確認モードのみ未ログインでも利用可能)。
 
+
+## アカウント作成・ログイン機能の中心ファイル
+src/app/signup/page.tsx         アカウント作成画面
+src/app/signup/actions.ts       サインアップ処理(表示名はuser_metadataに保存)
+src/app/login/page.tsx          ログイン画面
+src/app/login/actions.ts        ログイン処理・ログアウト処理
+src/components/SignupForm.tsx   アカウント作成フォーム
+src/components/LoginForm.tsx    ログインフォーム
+src/lib/authValidation.ts       メール・パスワード・表示名の入力チェック
+src/proxy.ts                    未ログイン時に/writeへのアクセスを/loginへリダイレクト
 
 ## 投稿機能の中心ファイル
 src/app/write/page.tsx              投稿画面の入口
@@ -56,7 +76,7 @@ src/components/DiaryForm.tsx        本文・同意・投稿ボタン
 src/components/DiaryAssistant.tsx   AIとの掘り下げ会話
 src/components/ImagePicker.tsx      画像選択とプレビュー
 src/app/write/actions.ts            保存・即時交換の呼び出し
-src/app/api/ai/follow-up/route.ts   AIチャットのサーバーAPI
+src/app/api/ai/follow-up/route.ts   AIチャットのサーバーAPI(要ログイン)
 src/lib/ai/diaryAssistant.ts        Hugging Face呼び出し
 src/lib/questions/dailyQuestion.ts  日次質問の取得・保存
 src/lib/entryValidation.ts          入力制限の共通判定

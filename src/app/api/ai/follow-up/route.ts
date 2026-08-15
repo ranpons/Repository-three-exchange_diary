@@ -1,4 +1,8 @@
 import { generateFollowUpQuestion } from "@/lib/ai/diaryAssistant";
+import {
+  createSupabaseServerClient,
+  isSupabaseConfigured,
+} from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
@@ -49,6 +53,21 @@ function isChatMessage(value: unknown): value is {
 }
 
 export async function POST(request: Request) {
+  // ローカル確認モード(Supabase未接続)では投稿機能側と同様に認証を要求しない。
+  if (isSupabaseConfigured()) {
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return Response.json(
+        { error: "この機能の利用にはログインが必要です。" },
+        { status: 401 },
+      );
+    }
+  }
+
   if (isRateLimited(clientIdentifier(request))) {
     return Response.json(
       { error: "短時間の利用回数が上限に達しました。少し待ってから再試行してください。" },
