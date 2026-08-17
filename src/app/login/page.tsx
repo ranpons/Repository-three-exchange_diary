@@ -32,6 +32,9 @@ export default function LoginPage() {
         <p className="auth-switch">
           アカウントをお持ちでないですか？ <a href="/signup">アカウントを作成</a>
         </p>
+        <p className="auth-switch">
+          <a href="/reset-password">パスワードをお忘れですか？</a>
+        </p>
       </div>
     </main>
   );

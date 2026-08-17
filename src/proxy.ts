@@ -1,7 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/signup"];
+// 未ログインでもアクセスできるパス。
+// "/reset-password/update"は再設定メールのリンクを踏んだ後の専用セッションが
+// 必要なため、"/reset-password"とは別に厳密一致のみで公開する。
+const PUBLIC_PATH_PREFIXES = ["/login", "/signup", "/auth/confirm"];
+const PUBLIC_EXACT_PATHS = ["/reset-password"];
 
 export async function proxy(request: NextRequest) {
   const url = process.env.SUPABASE_URL;
@@ -35,9 +39,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isPublicPath = PUBLIC_PATHS.some((path) =>
-    request.nextUrl.pathname.startsWith(path),
-  );
+  const pathname = request.nextUrl.pathname;
+  const isPublicPath =
+    PUBLIC_PATH_PREFIXES.some((path) => pathname.startsWith(path)) ||
+    PUBLIC_EXACT_PATHS.includes(pathname);
 
   if (!user && !isPublicPath) {
     const loginUrl = request.nextUrl.clone();

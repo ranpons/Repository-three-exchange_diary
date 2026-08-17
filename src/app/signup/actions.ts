@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { type AuthState, validateSignup } from "@/lib/authValidation";
+import { resolveSiteOrigin } from "@/lib/siteOrigin";
 import {
   createSupabaseServerClient,
   isSupabaseConfigured,
@@ -38,11 +39,15 @@ export async function signUp(
     };
   }
 
+  const origin = await resolveSiteOrigin();
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { display_name: validation.normalizedDisplayName } },
+    options: {
+      data: { display_name: validation.normalizedDisplayName },
+      emailRedirectTo: `${origin}/auth/confirm?next=/write`,
+    },
   });
 
   if (error) {
@@ -56,5 +61,15 @@ export async function signUp(
     };
   }
 
-  redirect("/write");
+  // メール確認が無効な場合はsignUp直後にセッションが張られる。
+  if (data.session) {
+    redirect("/write");
+  }
+
+  return {
+    status: "info",
+    message:
+      "確認メールを送信しました。メール内のリンクを開いて登録を完了してください。",
+    errors: [],
+  };
 }

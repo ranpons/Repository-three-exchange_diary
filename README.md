@@ -38,11 +38,31 @@ URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意�
 
 ## アカウント作成・ログイン
 
-メール+パスワードでアカウント作成・ログイン・ログアウトができます。表示名はSupabase Authの`user_metadata`に保存し、本名は持ちません。
+メール+パスワードでアカウント作成・ログイン・ログアウト・パスワード再設定ができます。表示名はSupabase Authの`user_metadata`に保存し、本名は持ちません。
 
 - `/write`は未ログインだとアクセスできず、`/login`へ自動リダイレクトされます(`src/proxy.ts`、Next.js 16の Proxy 機能)
-- Supabaseダッシュボード > Authentication > Sign In / Providers > Email で「Confirm email」をOFFにしてください。ONのままだとサインアップ直後にログイン状態にならず、確認メールを待つ必要があります(デモ用途のため今回は省略する方針)
-- Supabase無料枠のデフォルトSMTPはメール送信のレート制限が厳しいため、短時間に何度もサインアップを試すと`email rate limit exceeded`エラーになることがあります(実装の不具合ではありません)
+- パスワードは8文字以上、かつ英字と数字をそれぞれ1文字以上含む必要があります(`src/lib/authValidation.ts`)
+- Supabase無料枠のデフォルトSMTPはメール送信のレート制限が厳しいため、短時間に何度もサインアップ/パスワード再設定を試すと`email rate limit exceeded`エラーになることがあります(実装の不具合ではありません)
+
+### メール確認(Confirm email)を有効にする場合の設定
+
+サインアップ確認・パスワード再設定は、どちらもSupabaseから送られるメールのリンクが`/auth/confirm`(`src/app/auth/confirm/route.ts`)に着地する前提で実装しています。これを機能させるには、Supabaseダッシュボードで以下の設定が必要です(いずれもプロジェクトの管理権限が必要な操作です)。
+
+1. **Authentication > Sign In / Providers > Email > 「Confirm email」をON**にする
+2. **Authentication > URL Configuration > Redirect URLs** に、アプリのURL(例: `http://localhost:3000/**`、本番URLがあればそれも)を追加する
+3. **Authentication > Email Templates** で、以下の2つのテンプレートのリンクを書き換える(初期状態は`{{ .ConfirmationURL }}`というSupabase側のURLになっているため、`token_hash`を使う形式に変更する必要がある)
+
+   **Confirm signup**
+   ```html
+   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/write">アカウントを確認する</a>
+   ```
+
+   **Reset Password**
+   ```html
+   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update">パスワードを再設定する</a>
+   ```
+
+この設定が済むまでは、`Confirm email`はOFFのままにしておくことを推奨します(ONのままテンプレート未設定だと、サインアップ後にSupabase標準のページへ飛んでしまい、`/auth/confirm`を通らずログインできません)。
 
 
 ## AI質問と掘り下げチャット
@@ -61,14 +81,22 @@ Hugging Face Inference ProvidersのChat Completion APIを、Next.jsのサーバ�
 
 
 ## アカウント作成・ログイン機能の中心ファイル
-src/app/signup/page.tsx         アカウント作成画面
-src/app/signup/actions.ts       サインアップ処理(表示名はuser_metadataに保存)
-src/app/login/page.tsx          ログイン画面
-src/app/login/actions.ts        ログイン処理・ログアウト処理
-src/components/SignupForm.tsx   アカウント作成フォーム
-src/components/LoginForm.tsx    ログインフォーム
-src/lib/authValidation.ts       メール・パスワード・表示名の入力チェック
-src/proxy.ts                    未ログイン時に/writeへのアクセスを/loginへリダイレクト
+src/app/signup/page.tsx              アカウント作成画面
+src/app/signup/actions.ts            サインアップ処理(表示名はuser_metadataに保存)
+src/app/login/page.tsx               ログイン画面
+src/app/login/actions.ts             ログイン処理・ログアウト処理
+src/app/reset-password/page.tsx      パスワード再設定(メール送信)画面
+src/app/reset-password/actions.ts    再設定メール送信処理
+src/app/reset-password/update/page.tsx     新パスワード設定画面
+src/app/reset-password/update/actions.ts   新パスワード更新処理
+src/app/auth/confirm/route.ts        サインアップ確認・パスワード再設定メールの共通の受け皿
+src/components/SignupForm.tsx        アカウント作成フォーム
+src/components/LoginForm.tsx         ログインフォーム
+src/components/ResetPasswordForm.tsx 再設定メール送信フォーム
+src/components/UpdatePasswordForm.tsx 新パスワード入力フォーム
+src/lib/authValidation.ts            メール・パスワード・表示名の入力チェック
+src/lib/siteOrigin.ts                メールのリンク生成に使う自サイトURLの解決
+src/proxy.ts                         未ログイン時に/writeへのアクセスを/loginへリダイレクト
 
 ## 投稿機能の中心ファイル
 src/app/write/page.tsx              投稿画面の入口
