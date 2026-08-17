@@ -6,6 +6,7 @@ import { signUp } from "@/app/signup/actions";
 import {
   MAX_DISPLAY_NAME_CHARACTERS,
   MIN_PASSWORD_CHARACTERS,
+  PASSWORD_REQUIREMENT_HINT,
   initialAuthState,
   validateSignup,
 } from "@/lib/authValidation";
@@ -42,6 +43,14 @@ export function SignupForm() {
     if (clientErrors.length > 0) {
       setClientErrors([]);
     }
+  }
+
+  if (state.status === "info") {
+    return (
+      <div className="notice-box" role="status">
+        {state.message}
+      </div>
+    );
   }
 
   return (
@@ -105,7 +114,9 @@ export function SignupForm() {
           required
         />
         <div className="field-meta">
-          <span>{MIN_PASSWORD_CHARACTERS}文字以上にしてください。</span>
+          <span>
+            {MIN_PASSWORD_CHARACTERS}文字以上、{PASSWORD_REQUIREMENT_HINT}
+          </span>
         </div>
       </div>
 
