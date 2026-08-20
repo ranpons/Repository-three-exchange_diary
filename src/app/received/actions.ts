@@ -2,6 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 
+import {
+  getDemoReceivedDiaryComment,
+  saveDemoReceivedDiaryComment,
+} from "@/lib/demoReceivedDiary";
 import { MAX_RECEIVED_DIARY_COMMENT_LENGTH } from "@/lib/receivedDiaryComment";
 import {
   createSupabaseServerClient,
@@ -48,6 +52,18 @@ export async function sendReceivedDiaryComment(
   }
 
   if (!isSupabaseConfigured()) {
+    if (await getDemoReceivedDiaryComment()) {
+      return {
+        status: "error",
+        message: "この日記にはすでにコメントを送信しています。",
+        comment,
+      };
+    }
+
+    await saveDemoReceivedDiaryComment(comment);
+    revalidatePath("/received");
+    revalidatePath("/diaries");
+
     return {
       status: "success",
       message: "コメントを送信しました（ローカル確認モード）。",

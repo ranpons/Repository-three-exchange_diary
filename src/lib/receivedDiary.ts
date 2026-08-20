@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getDemoReceivedDiaryComment } from "@/lib/demoReceivedDiary";
 import { getSignedDiaryImageUrl } from "@/lib/diaryImage";
 import {
   createSupabaseServerClient,
@@ -34,6 +35,8 @@ export type ReceivedDiaryResult = {
 
 export async function getReceivedDiaries(): Promise<ReceivedDiaryResult> {
   if (!isSupabaseConfigured()) {
+    const sentComment = await getDemoReceivedDiaryComment();
+
     return {
       demoMode: true,
       error: null,
@@ -44,7 +47,7 @@ export async function getReceivedDiaries(): Promise<ReceivedDiaryResult> {
           body: "帰り道で見た夕焼けがきれいでした。忙しい日でも、少し立ち止まる時間を大切にしたいと思いました。",
           imageUrl: "/demo-diary-image.svg",
           exchangedAt: new Date().toISOString(),
-          sentComment: null,
+          sentComment,
           favorite: false,
         },
       ],
