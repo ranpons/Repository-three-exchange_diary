@@ -126,7 +126,6 @@ export function DiaryForm({
       <form
         className="diary-form"
         action={formAction}
-        encType="multipart/form-data"
         onSubmit={validateBeforeSubmit}
       >
         <input name="questionId" type="hidden" value={question.id} />
