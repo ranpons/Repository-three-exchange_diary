@@ -761,6 +761,22 @@ a {
   overflow-wrap: anywhere;
 }
 
+.received-diary-image {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eef3f7;
+}
+
+.received-diary-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+}
+
 .feedback-form {
   margin-top: 24px;
   border-top: 1px solid var(--line);

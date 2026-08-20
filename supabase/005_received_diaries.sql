@@ -1,4 +1,4 @@
--- Run in Supabase Dashboard > SQL Editor after 001-003.
+-- Run in Supabase Dashboard > SQL Editor after 004_exchange_delivery.sql.
 -- Received diaries stay anonymous. A participant may send one immutable text
 -- comment to the counterpart and privately favorite the received diary.
 
@@ -34,6 +34,7 @@ returns table(
   exchange_id uuid,
   question_body text,
   diary_body text,
+  diary_image_path text,
   exchanged_at timestamptz,
   sent_comment text,
   is_favorite boolean
@@ -46,7 +47,8 @@ as $$
   select
     exchange_row.id,
     question_row.body,
-    received_entry.body,
+    delivered_entry.body,
+    delivered_entry.image_path,
     exchange_row.created_at,
     sent_comment.comment,
     (favorite.id is not null)
@@ -57,12 +59,8 @@ as $$
       exchange_row.second_entry_id
     )
     and own_entry.author_id = auth.uid()
-  join public.entries as received_entry
-    on received_entry.id = case
-      when own_entry.id = exchange_row.first_entry_id
-        then exchange_row.second_entry_id
-      else exchange_row.first_entry_id
-    end
+  cross join lateral public.get_received_entry_for_exchange(exchange_row.id)
+    as delivered_entry
   join public.questions as question_row
     on question_row.id = exchange_row.question_id
   left join public.diary_comments as sent_comment
@@ -129,6 +127,7 @@ returns table(
   exchange_id uuid,
   question_body text,
   diary_body text,
+  diary_image_path text,
   exchanged_at timestamptz
 )
 language sql
@@ -139,7 +138,8 @@ as $$
   select
     exchange_row.id,
     question_row.body,
-    received_entry.body,
+    delivered_entry.body,
+    delivered_entry.image_path,
     exchange_row.created_at
   from public.diary_favorites as favorite
   join public.exchanges as exchange_row
@@ -150,12 +150,8 @@ as $$
       exchange_row.second_entry_id
     )
     and own_entry.author_id = auth.uid()
-  join public.entries as received_entry
-    on received_entry.id = case
-      when own_entry.id = exchange_row.first_entry_id
-        then exchange_row.second_entry_id
-      else exchange_row.first_entry_id
-    end
+  cross join lateral public.get_received_entry_for_exchange(exchange_row.id)
+    as delivered_entry
   join public.questions as question_row
     on question_row.id = exchange_row.question_id
   where auth.uid() is not null

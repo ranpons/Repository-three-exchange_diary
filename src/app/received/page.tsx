@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { signOut } from "@/app/login/actions";
 import { DiaryCommentForm } from "@/components/DiaryCommentForm";
+import { DiaryImage } from "@/components/DiaryImage";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { getReceivedDiaries } from "@/lib/receivedDiary";
 
@@ -93,6 +94,7 @@ export default async function ReceivedDiaryPage() {
                 <span>その日の質問</span>
                 <p>{diary.question}</p>
               </div>
+              {diary.imageUrl && <DiaryImage src={diary.imageUrl} />}
               <p className="received-diary-body">{diary.body}</p>
               <DiaryCommentForm
                 exchangeId={diary.exchangeId}

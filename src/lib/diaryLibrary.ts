@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getSignedDiaryImageUrl } from "@/lib/diaryImage";
 import {
   createSupabaseServerClient,
   isSupabaseConfigured,
@@ -19,6 +20,7 @@ export type FavoriteDiary = {
   exchangeId: string;
   question: string;
   body: string;
+  imageUrl: string | null;
   exchangedAt: string;
 };
 
@@ -36,6 +38,7 @@ type FavoriteDiaryRow = {
   exchange_id: string;
   question_body: string;
   diary_body: string;
+  diary_image_path: string | null;
   exchanged_at: string;
 };
 
@@ -70,6 +73,7 @@ export async function getDiaryLibrary(): Promise<DiaryLibraryResult> {
           exchangeId: "demo-favorite-exchange",
           question: "今日、心に残ったことを一つだけ教えてください。",
           body: "帰り道で見た夕焼けがきれいでした。少し立ち止まる時間を大切にしたいです。",
+          imageUrl: "/demo-diary-image.svg",
           exchangedAt: now,
         },
       ],
@@ -103,12 +107,25 @@ export async function getDiaryLibrary(): Promise<DiaryLibraryResult> {
         favoriteDiaries: [],
         demoMode: false,
         error:
-          "日記を取得できませんでした。Supabaseに004_received_diaries.sqlが適用されているか確認してください。",
+          "日記を取得できませんでした。Supabaseに004_exchange_delivery.sqlと005_received_diaries.sqlが適用されているか確認してください。",
       };
     }
 
     const myRows = (myDiariesResult.data ?? []) as MyDiaryRow[];
     const favoriteRows = (favoriteDiariesResult.data ?? []) as FavoriteDiaryRow[];
+
+    const favoriteDiaries = await Promise.all(
+      favoriteRows.map(async (row) => ({
+        exchangeId: row.exchange_id,
+        question: row.question_body,
+        body: row.diary_body,
+        imageUrl: await getSignedDiaryImageUrl(
+          supabase,
+          row.diary_image_path,
+        ),
+        exchangedAt: row.exchanged_at,
+      })),
+    );
 
     return {
       demoMode: false,
@@ -122,12 +139,7 @@ export async function getDiaryLibrary(): Promise<DiaryLibraryResult> {
         receivedComment: row.received_comment,
         commentReceivedAt: row.comment_received_at,
       })),
-      favoriteDiaries: favoriteRows.map((row) => ({
-        exchangeId: row.exchange_id,
-        question: row.question_body,
-        body: row.diary_body,
-        exchangedAt: row.exchanged_at,
-      })),
+      favoriteDiaries,
     };
   } catch {
     return {

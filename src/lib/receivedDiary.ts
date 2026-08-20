@@ -1,3 +1,6 @@
+import "server-only";
+
+import { getSignedDiaryImageUrl } from "@/lib/diaryImage";
 import {
   createSupabaseServerClient,
   isSupabaseConfigured,
@@ -7,6 +10,7 @@ export type ReceivedDiary = {
   exchangeId: string;
   question: string;
   body: string;
+  imageUrl: string | null;
   exchangedAt: string;
   sentComment: string | null;
   favorite: boolean;
@@ -16,6 +20,7 @@ type ReceivedDiaryRow = {
   exchange_id: string;
   question_body: string;
   diary_body: string;
+  diary_image_path: string | null;
   exchanged_at: string;
   sent_comment: string | null;
   is_favorite: boolean;
@@ -37,6 +42,7 @@ export async function getReceivedDiaries(): Promise<ReceivedDiaryResult> {
           exchangeId: "demo-exchange",
           question: "今日、心に残ったことを一つだけ教えてください。",
           body: "帰り道で見た夕焼けがきれいでした。忙しい日でも、少し立ち止まる時間を大切にしたいと思いました。",
+          imageUrl: "/demo-diary-image.svg",
           exchangedAt: new Date().toISOString(),
           sentComment: null,
           favorite: false,
@@ -67,23 +73,31 @@ export async function getReceivedDiaries(): Promise<ReceivedDiaryResult> {
         diaries: [],
         demoMode: false,
         error:
-          "届いた日記を取得できませんでした。Supabaseに004_received_diaries.sqlが適用されているか確認してください。",
+          "届いた日記を取得できませんでした。Supabaseに004_exchange_delivery.sqlと005_received_diaries.sqlが適用されているか確認してください。",
       };
     }
 
     const rows = (data ?? []) as ReceivedDiaryRow[];
 
-    return {
-      demoMode: false,
-      error: null,
-      diaries: rows.map((row) => ({
+    const diaries = await Promise.all(
+      rows.map(async (row) => ({
         exchangeId: row.exchange_id,
         question: row.question_body,
         body: row.diary_body,
+        imageUrl: await getSignedDiaryImageUrl(
+          supabase,
+          row.diary_image_path,
+        ),
         exchangedAt: row.exchanged_at,
         sentComment: row.sent_comment,
         favorite: row.is_favorite,
       })),
+    );
+
+    return {
+      demoMode: false,
+      error: null,
+      diaries,
     };
   } catch {
     return {

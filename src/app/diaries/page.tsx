@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { signOut } from "@/app/login/actions";
+import { DiaryImage } from "@/components/DiaryImage";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { getDiaryLibrary } from "@/lib/diaryLibrary";
 
@@ -158,6 +159,7 @@ export default async function DiariesPage() {
                         <span>その日の質問</span>
                         <p>{diary.question}</p>
                       </div>
+                      {diary.imageUrl && <DiaryImage src={diary.imageUrl} />}
                       <p className="received-diary-body">{diary.body}</p>
                     </article>
                   ))}
