@@ -25,6 +25,9 @@ export default async function WriteDiaryPage() {
             <Link className="header-link" href="/received">
               届いた日記
             </Link>
+            <Link className="header-link" href="/bookmarks">
+              ブックマーク
+            </Link>
             <Link className="header-link" href="/">
               ホーム
             </Link>

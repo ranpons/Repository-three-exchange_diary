@@ -1,8 +1,6 @@
 import Link from "next/link";
 
 import { signOut } from "@/app/login/actions";
-import { DiaryImage } from "@/components/DiaryImage";
-import { FavoriteButton } from "@/components/FavoriteButton";
 import { getDiaryLibrary } from "@/lib/diaryLibrary";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +23,9 @@ export default async function DiariesPage() {
   const commentCount = result.myDiaries.filter(
     (diary) => diary.receivedComment,
   ).length;
+  const myDiaries = [...result.myDiaries].sort(
+    (a, b) => new Date(b.writtenAt).getTime() - new Date(a.writtenAt).getTime(),
+  );
 
   return (
     <main className="write-page">
@@ -33,9 +34,12 @@ export default async function DiariesPage() {
           <div>
             <span className="eyebrow">HOME / MY DIARY LIBRARY</span>
             <h1>日記のアルバム</h1>
-            <p>自分が書いた日記と、保存した日記を読み返せます。</p>
+            <p>これまでに自分が書いた日記を、新しい日付から振り返れます。</p>
           </div>
           <div className="write-header-actions">
+            <Link className="header-link" href="/bookmarks">
+              ブックマーク
+            </Link>
             <Link className="header-link" href="/received">
               届いた日記
             </Link>
@@ -62,8 +66,7 @@ export default async function DiariesPage() {
         )}
 
         {!result.error && (
-          <>
-            <section className="library-section" aria-labelledby="my-diaries-heading">
+          <section className="library-section" aria-labelledby="my-diaries-heading">
               <div className="library-section-heading">
                 <div>
                   <span className="status-label">MY DIARIES</span>
@@ -74,13 +77,13 @@ export default async function DiariesPage() {
                 </span>
               </div>
 
-              {result.myDiaries.length === 0 ? (
+              {myDiaries.length === 0 ? (
                 <div className="diary-panel library-empty">
                   <p>まだ日記を書いていません。</p>
                 </div>
               ) : (
                 <div className="received-diary-list">
-                  {result.myDiaries.map((diary) => (
+                  {myDiaries.map((diary) => (
                     <article className="diary-panel library-card" key={diary.entryId}>
                       <div className="library-card-meta">
                         <span className="status-label">
@@ -119,51 +122,7 @@ export default async function DiariesPage() {
                   ))}
                 </div>
               )}
-            </section>
-
-            <section className="library-section" aria-labelledby="favorites-heading">
-              <div className="library-section-heading">
-                <div>
-                  <span className="status-label">FAVORITES</span>
-                  <h2 id="favorites-heading">保存した日記</h2>
-                </div>
-                <span className="comment-count">
-                  {result.favoriteDiaries.length}件
-                </span>
-              </div>
-
-              {result.favoriteDiaries.length === 0 ? (
-                <div className="diary-panel library-empty">
-                  <p>お気に入りに保存した日記はまだありません。</p>
-                </div>
-              ) : (
-                <div className="received-diary-list">
-                  {result.favoriteDiaries.map((diary) => (
-                    <article className="diary-panel library-card" key={diary.exchangeId}>
-                      <div className="received-diary-top">
-                        <div className="received-diary-meta">
-                          <span className="status-label">ANONYMOUS DIARY</span>
-                          <time dateTime={diary.exchangedAt}>
-                            {formatDate(diary.exchangedAt)}
-                          </time>
-                        </div>
-                        <FavoriteButton
-                          exchangeId={diary.exchangeId}
-                          initialFavorite
-                        />
-                      </div>
-                      <div className="received-question">
-                        <span>その日の質問</span>
-                        <p>{diary.question}</p>
-                      </div>
-                      {diary.imageUrl && <DiaryImage src={diary.imageUrl} />}
-                      <p className="received-diary-body">{diary.body}</p>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </section>
-          </>
+          </section>
         )}
       </div>
       <Link

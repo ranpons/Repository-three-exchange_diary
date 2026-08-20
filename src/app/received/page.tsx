@@ -56,6 +56,9 @@ export default async function ReceivedDiaryPage({
             <Link className="header-link" href="/write">
               日記を書く
             </Link>
+            <Link className="header-link" href="/bookmarks">
+              ブックマーク
+            </Link>
             <Link className="header-link" href="/">
               ホーム
             </Link>

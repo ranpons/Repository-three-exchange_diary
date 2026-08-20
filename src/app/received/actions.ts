@@ -63,6 +63,7 @@ export async function sendReceivedDiaryComment(
     await saveDemoReceivedDiaryComment(comment);
     revalidatePath("/received");
     revalidatePath("/diaries");
+    revalidatePath("/bookmarks");
 
     return {
       status: "success",
@@ -103,6 +104,7 @@ export async function sendReceivedDiaryComment(
 
     revalidatePath("/received");
     revalidatePath("/diaries");
+    revalidatePath("/bookmarks");
 
     return {
       status: "success",
@@ -173,6 +175,7 @@ export async function setReceivedDiaryFavorite(
 
     revalidatePath("/received");
     revalidatePath("/diaries");
+    revalidatePath("/bookmarks");
 
     return {
       status: "success",
