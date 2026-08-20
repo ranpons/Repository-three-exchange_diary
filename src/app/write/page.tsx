@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { signOut } from "@/app/login/actions";
 import { DiaryForm } from "@/components/DiaryForm";
 import { isDiaryAiConfigured } from "@/lib/ai/diaryAssistant";
@@ -20,6 +22,12 @@ export default async function WriteDiaryPage() {
             <p>あなたの日記は、匿名の誰か一人へ渡ります。</p>
           </div>
           <div className="write-header-actions">
+            <Link className="header-link" href="/received">
+              届いた日記
+            </Link>
+            <Link className="header-link" href="/diaries">
+              日記を振り返る
+            </Link>
             <span className="mode-badge">
               {demoMode ? "ローカル確認モード" : "投稿受付中"}
             </span>

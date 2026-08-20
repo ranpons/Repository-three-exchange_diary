@@ -1,0 +1,95 @@
+import {
+  createSupabaseServerClient,
+  isSupabaseConfigured,
+} from "@/lib/supabase/server";
+
+export type ReceivedDiary = {
+  exchangeId: string;
+  question: string;
+  body: string;
+  exchangedAt: string;
+  sentComment: string | null;
+  favorite: boolean;
+};
+
+type ReceivedDiaryRow = {
+  exchange_id: string;
+  question_body: string;
+  diary_body: string;
+  exchanged_at: string;
+  sent_comment: string | null;
+  is_favorite: boolean;
+};
+
+export type ReceivedDiaryResult = {
+  diaries: ReceivedDiary[];
+  demoMode: boolean;
+  error: string | null;
+};
+
+export async function getReceivedDiaries(): Promise<ReceivedDiaryResult> {
+  if (!isSupabaseConfigured()) {
+    return {
+      demoMode: true,
+      error: null,
+      diaries: [
+        {
+          exchangeId: "demo-exchange",
+          question: "今日、心に残ったことを一つだけ教えてください。",
+          body: "帰り道で見た夕焼けがきれいでした。忙しい日でも、少し立ち止まる時間を大切にしたいと思いました。",
+          exchangedAt: new Date().toISOString(),
+          sentComment: null,
+          favorite: false,
+        },
+      ],
+    };
+  }
+
+  try {
+    const supabase = await createSupabaseServerClient();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      return {
+        diaries: [],
+        demoMode: false,
+        error: "届いた日記を見るにはログインが必要です。",
+      };
+    }
+
+    const { data, error } = await supabase.rpc("get_received_diaries");
+
+    if (error) {
+      return {
+        diaries: [],
+        demoMode: false,
+        error:
+          "届いた日記を取得できませんでした。Supabaseに004_received_diaries.sqlが適用されているか確認してください。",
+      };
+    }
+
+    const rows = (data ?? []) as ReceivedDiaryRow[];
+
+    return {
+      demoMode: false,
+      error: null,
+      diaries: rows.map((row) => ({
+        exchangeId: row.exchange_id,
+        question: row.question_body,
+        body: row.diary_body,
+        exchangedAt: row.exchanged_at,
+        sentComment: row.sent_comment,
+        favorite: row.is_favorite,
+      })),
+    };
+  } catch {
+    return {
+      diaries: [],
+      demoMode: false,
+      error: "届いた日記の取得中に問題が起きました。再読み込みしてください。",
+    };
+  }
+}
