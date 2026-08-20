@@ -21,8 +21,27 @@ function formatExchangedAt(value: string) {
   }).format(date);
 }
 
-export default async function ReceivedDiaryPage() {
+type ReceivedDiaryPageProps = {
+  searchParams: Promise<{
+    exchange?: string | string[];
+  }>;
+};
+
+export default async function ReceivedDiaryPage({
+  searchParams,
+}: ReceivedDiaryPageProps) {
+  const params = await searchParams;
+  const requestedExchangeId =
+    typeof params.exchange === "string" ? params.exchange : undefined;
   const result = await getReceivedDiaries();
+  const diaries =
+    requestedExchangeId && !result.demoMode
+      ? result.diaries.filter(
+          (diary) => diary.exchangeId === requestedExchangeId,
+        )
+      : result.diaries;
+  const requestedDiaryMissing =
+    Boolean(requestedExchangeId) && !result.demoMode && diaries.length === 0;
 
   return (
     <main className="write-page">
@@ -62,7 +81,18 @@ export default async function ReceivedDiaryPage() {
           </div>
         )}
 
-        {!result.error && result.diaries.length === 0 && (
+        {!result.error && requestedDiaryMissing && (
+          <section className="diary-panel empty-received-state">
+            <span className="status-label">DIARY NOT FOUND</span>
+            <h2>指定された日記を開けませんでした</h2>
+            <p>受け取った日記の一覧から、もう一度選んでください。</p>
+            <Link className="received-link" href="/received">
+              届いた日記の一覧へ
+            </Link>
+          </section>
+        )}
+
+        {!result.error && !requestedDiaryMissing && diaries.length === 0 && (
           <section className="diary-panel empty-received-state">
             <span className="status-label">NO DIARY YET</span>
             <h2>届いた日記はまだありません</h2>
@@ -76,7 +106,7 @@ export default async function ReceivedDiaryPage() {
         )}
 
         <div className="received-diary-list">
-          {result.diaries.map((diary) => (
+          {diaries.map((diary) => (
             <article className="diary-panel received-diary-card" key={diary.exchangeId}>
               <div className="received-diary-top">
                 <div className="received-diary-meta">

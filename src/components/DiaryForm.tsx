@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useMemo, useRef, useState } from "react";
 
 import { submitDiaryEntry } from "@/app/write/actions";
@@ -94,13 +95,33 @@ export function DiaryForm({
     return (
       <section className="diary-panel submission-result" aria-live="polite">
         <span className="status-label">
-          {matched ? "EXCHANGE MATCHED" : "WAITING FOR A MATCH"}
+          {matched ? "DIARY SENT" : "WAITING FOR A MATCH"}
         </span>
-        <h2>{matched ? "交換が成立しました" : "日記を預かりました"}</h2>
+        <h2>日記を預かりました</h2>
         <p>{state.message}</p>
         <div className="notice-box">
           送信した日記は、すでに交換相手へ渡る準備に入っています。内容の編集・削除はできません。
         </div>
+        {matched && (
+          <div className="received-arrival-box">
+            <span className="status-label">NEW DIARY</span>
+            <h3>日記が届いています</h3>
+            <p>匿名の誰かから届いた日記を開封できます。</p>
+            <Link
+              className="received-link"
+              href={
+                state.exchangeId
+                  ? {
+                      pathname: "/received",
+                      query: { exchange: state.exchangeId },
+                    }
+                  : "/received"
+              }
+            >
+              開封する
+            </Link>
+          </div>
+        )}
         <div className="submitted-copy">
           <span className="status-label">あなたが送った日記</span>
           <p>{body}</p>

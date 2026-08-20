@@ -608,6 +608,24 @@ a {
   background: var(--teal-soft);
 }
 
+.received-arrival-box {
+  margin-top: 20px;
+  border: 1px solid #e3bd70;
+  border-radius: 9px;
+  padding: 20px;
+  background: #fff8e9;
+}
+
+.received-arrival-box h3 {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.submission-result .received-arrival-box p {
+  margin-top: 8px;
+}
+
 .submitted-copy {
   margin-top: 20px;
   border-top: 1px solid var(--line);
