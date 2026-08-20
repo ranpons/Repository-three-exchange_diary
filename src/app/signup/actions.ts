@@ -46,7 +46,7 @@ export async function signUp(
     password,
     options: {
       data: { display_name: validation.normalizedDisplayName },
-      emailRedirectTo: `${origin}/auth/confirm?next=/write`,
+      emailRedirectTo: `${origin}/auth/confirm?next=/`,
     },
   });
 
@@ -63,7 +63,7 @@ export async function signUp(
 
   // メール確認が無効な場合はsignUp直後にセッションが張られる。
   if (data.session) {
-    redirect("/write");
+    redirect("/");
   }
 
   return {

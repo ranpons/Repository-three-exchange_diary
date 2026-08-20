@@ -31,14 +31,11 @@ export default async function DiariesPage() {
       <div className="write-shell library-shell">
         <header className="write-header">
           <div>
-            <span className="eyebrow">MY DIARY LIBRARY</span>
-            <h1>日記を振り返る</h1>
+            <span className="eyebrow">HOME / MY DIARY LIBRARY</span>
+            <h1>日記のアルバム</h1>
             <p>自分が書いた日記と、保存した日記を読み返せます。</p>
           </div>
           <div className="write-header-actions">
-            <Link className="header-link" href="/write">
-              日記を書く
-            </Link>
             <Link className="header-link" href="/received">
               届いた日記
             </Link>
@@ -169,6 +166,14 @@ export default async function DiariesPage() {
           </>
         )}
       </div>
+      <Link
+        aria-label="新しい日記を書く"
+        className="floating-write-button"
+        href="/write"
+        title="新しい日記を書く"
+      >
+        <span aria-hidden="true">＋</span>
+      </Link>
     </main>
   );
 }

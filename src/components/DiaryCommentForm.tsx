@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 
 import {
@@ -37,6 +38,9 @@ export function DiaryCommentForm({
         <span className="feedback-label">送信したコメント</span>
         <p>{savedComment}</p>
         <small>送信済みのコメントは編集・削除できません。</small>
+        <Link className="close-diary-button" href="/" replace>
+          閉じる
+        </Link>
       </section>
     );
   }
@@ -76,13 +80,18 @@ export function DiaryCommentForm({
         >
           {isPending ? "送信中..." : state.message}
         </p>
-        <button
-          className="feedback-submit-button"
-          disabled={isPending || !comment.trim()}
-          type="submit"
-        >
-          コメントを送る
-        </button>
+        <div className="feedback-action-buttons">
+          <Link className="close-diary-button" href="/" replace>
+            閉じる
+          </Link>
+          <button
+            className="feedback-submit-button"
+            disabled={isPending || !comment.trim()}
+            type="submit"
+          >
+            コメントを送る
+          </button>
+        </div>
       </div>
     </form>
   );

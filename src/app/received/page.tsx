@@ -56,8 +56,8 @@ export default async function ReceivedDiaryPage({
             <Link className="header-link" href="/write">
               日記を書く
             </Link>
-            <Link className="header-link" href="/diaries">
-              日記を振り返る
+            <Link className="header-link" href="/">
+              ホーム
             </Link>
             {!result.demoMode && (
               <form action={signOut}>

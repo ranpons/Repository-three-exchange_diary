@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import DiariesPage from "@/app/diaries/page";
 
-export default function Home() {
-  redirect("/write");
-}
+export const dynamic = "force-dynamic";
+
+export default DiariesPage;

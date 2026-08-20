@@ -51,7 +51,7 @@ export async function signIn(
     };
   }
 
-  redirect("/write");
+  redirect("/");
 }
 
 export async function signOut() {

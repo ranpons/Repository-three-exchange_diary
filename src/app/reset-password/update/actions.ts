@@ -59,5 +59,5 @@ export async function updatePassword(
     };
   }
 
-  redirect("/write");
+  redirect("/");
 }

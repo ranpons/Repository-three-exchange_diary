@@ -840,6 +840,8 @@ a {
 
 .feedback-textarea:focus,
 .feedback-submit-button:focus-visible,
+.close-diary-button:focus-visible,
+.floating-write-button:focus-visible,
 .received-link:focus-visible,
 .header-link:focus-visible {
   outline: 3px solid rgb(8 122 115 / 24%);
@@ -857,6 +859,32 @@ a {
   justify-content: space-between;
   gap: 16px;
   margin-top: 18px;
+}
+
+.feedback-action-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.close-diary-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b9c6d2;
+  border-radius: 7px;
+  padding: 0 16px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.close-diary-button:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
 }
 
 .feedback-submit-button {
@@ -908,8 +936,36 @@ a {
   font-size: 0.75rem;
 }
 
+.sent-comment .close-diary-button {
+  margin-top: 18px;
+}
+
 .library-shell {
   width: min(100%, 860px);
+}
+
+.floating-write-button {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  width: 60px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--teal);
+  box-shadow: 0 10px 28px rgb(8 72 68 / 24%);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.floating-write-button:hover {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
 }
 
 .library-section + .library-section {
@@ -1059,8 +1115,21 @@ a {
 
   .assistant-send-button,
   .assistant-secondary-button,
-  .feedback-submit-button {
+  .feedback-submit-button,
+  .close-diary-button {
     width: 100%;
+  }
+
+  .feedback-action-buttons {
+    width: 100%;
+    flex-direction: column-reverse;
+  }
+
+  .floating-write-button {
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
   }
 
   .submit-row {
