@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title description">
+  <title id="title">夕焼けの風景</title>
+  <desc id="description">夕焼け空と街路樹を描いたデモ用イラスト</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e7fc5"/>
+      <stop offset="0.55" stop-color="#f3a57b"/>
+      <stop offset="1" stop-color="#ffe0a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#sky)"/>
+  <circle cx="705" cy="230" r="78" fill="#fff2b8" opacity="0.9"/>
+  <path d="M0 470 C150 430 250 485 390 455 C540 420 690 475 960 420 V600 H0 Z" fill="#40596a"/>
+  <path d="M0 510 C170 470 310 530 485 490 C650 455 790 520 960 475 V600 H0 Z" fill="#243b49"/>
+  <g fill="#1d343f">
+    <rect x="115" y="350" width="18" height="150" rx="5"/>
+    <circle cx="124" cy="340" r="67"/>
+    <rect x="815" y="335" width="18" height="150" rx="5"/>
+    <circle cx="824" cy="326" r="74"/>
+  </g>
+</svg>

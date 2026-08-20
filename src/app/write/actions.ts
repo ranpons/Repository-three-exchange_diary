@@ -18,27 +18,6 @@ type MatchResult = {
   exchange_id: string | null;
 };
 
-type DemoEntry = {
-  id: string;
-  questionId: string;
-  authorId: string;
-  body: string;
-  imageName: string | null;
-  status: "waiting" | "matched";
-  createdAt: number;
-};
-
-type DemoExchange = {
-  id: string;
-  firstEntryId: string;
-  secondEntryId: string;
-};
-
-// This state only exists while `npm run dev` is running. Supabase takes over
-// automatically after the two environment variables in .env.local are set.
-const demoEntries: DemoEntry[] = [];
-const demoExchanges: DemoExchange[] = [];
-
 function textValue(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value : "";
 }
@@ -88,59 +67,11 @@ function stateForResult(result: MatchResult): SubmissionState {
   };
 }
 
-function submitDemoEntry({
-  questionId,
-  authorId,
-  body,
-  imageName,
-}: {
-  questionId: string;
-  authorId: string;
-  body: string;
-  imageName: string | null;
-}): SubmissionState {
-  const alreadySubmitted = demoEntries.some(
-    (entry) => entry.questionId === questionId && entry.authorId === authorId,
-  );
-
-  if (alreadySubmitted) {
-    return stateForResult({ status: "already_submitted", exchange_id: null });
-  }
-
-  const waitingEntry = demoEntries
-    .filter(
-      (entry) =>
-        entry.questionId === questionId &&
-        entry.status === "waiting" &&
-        entry.authorId !== authorId,
-    )
-    .sort((a, b) => a.createdAt - b.createdAt)[0];
-
-  const entry: DemoEntry = {
-    id: randomUUID(),
-    questionId,
-    authorId,
-    body,
-    imageName,
-    status: waitingEntry ? "matched" : "waiting",
-    createdAt: Date.now(),
-  };
-
-  demoEntries.push(entry);
-
-  if (!waitingEntry) {
-    return stateForResult({ status: "waiting", exchange_id: null });
-  }
-
-  waitingEntry.status = "matched";
-  const exchangeId = randomUUID();
-  demoExchanges.push({
-    id: exchangeId,
-    firstEntryId: waitingEntry.id,
-    secondEntryId: entry.id,
+function submitDemoEntry(): SubmissionState {
+  return stateForResult({
+    status: "matched",
+    exchange_id: "demo-exchange",
   });
-
-  return stateForResult({ status: "matched", exchange_id: exchangeId });
 }
 
 function extensionFor(image: File) {
@@ -195,12 +126,7 @@ export async function submitDiaryEntry(
       };
     }
 
-    return submitDemoEntry({
-      questionId,
-      authorId: demoUserId,
-      body: validation.normalizedBody,
-      imageName: image?.name ?? null,
-    });
+    return submitDemoEntry();
   }
 
   try {

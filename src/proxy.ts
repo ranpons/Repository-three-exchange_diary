@@ -51,9 +51,9 @@ export async function proxy(request: NextRequest) {
   }
 
   if (user && isPublicPath) {
-    const writeUrl = request.nextUrl.clone();
-    writeUrl.pathname = "/write";
-    return NextResponse.redirect(writeUrl);
+    const homeUrl = request.nextUrl.clone();
+    homeUrl.pathname = "/";
+    return NextResponse.redirect(homeUrl);
   }
 
   return response;
