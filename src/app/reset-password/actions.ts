@@ -38,10 +38,10 @@ export async function requestPasswordReset(
   const supabase = await createSupabaseServerClient();
 
   // メールが未登録でも、登録有無が外部から分からないよう同じ成功メッセージを返す。
-  // 実際のリンク形式(token_hash/type)はSupabase側のメールテンプレート設定に従う。
-  // テンプレートの設定方法はREADMEを参照。
+  // /auth/confirmを経由させることで、デフォルトのメールテンプレート
+  // (カスタムSMTP未設定でも使えるcode方式)・token_hash方式どちらでも動く。
   await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${origin}/reset-password/update`,
+    redirectTo: `${origin}/auth/confirm?next=/reset-password/update`,
   });
 
   return {

@@ -46,11 +46,18 @@ URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意�
 
 ### メール確認(Confirm email)を有効にする場合の設定
 
-サインアップ確認・パスワード再設定は、どちらもSupabaseから送られるメールのリンクが`/auth/confirm`(`src/app/auth/confirm/route.ts`)に着地する前提で実装しています。これを機能させるには、Supabaseダッシュボードで以下の設定が必要です(いずれもプロジェクトの管理権限が必要な操作です)。
+サインアップ確認・パスワード再設定は、どちらもSupabaseから送られるメールのリンクが`/auth/confirm`(`src/app/auth/confirm/route.ts`)に着地する前提で実装しています。`/auth/confirm`は**カスタムSMTP未設定のデフォルトテンプレート(`code`パラメータ方式)と、テンプレートをカスタマイズした場合(`token_hash`方式)の両方に対応**しているので、以下のうちどちらかを選べます。
+
+**方法A: カスタムSMTPを設定しない(お手軽)**
+
+Supabase無料プランはデフォルトのメール送信のままだと**Email Templatesの中身を編集できません**(「Set up custom SMTP to edit templates」と表示される)。編集できなくても、デフォルトテンプレート(`{{ .ConfirmationURL }}`)のリンクはSupabase側の確認ページを経由したあと`code`パラメータ付きで`/auth/confirm`に戻ってくるため、**テンプレートを一切いじらなくてもこのまま動きます**。以下の2点だけ設定してください。
 
 1. **Authentication > Sign In / Providers > Email > 「Confirm email」をON**にする
 2. **Authentication > URL Configuration > Redirect URLs** に、アプリのURL(例: `http://localhost:3000/**`、本番URLがあればそれも)を追加する
-3. **Authentication > Email Templates** で、以下の2つのテンプレートのリンクを書き換える(初期状態は`{{ .ConfirmationURL }}`というSupabase側のURLになっているため、`token_hash`を使う形式に変更する必要がある)
+
+**方法B: カスタムSMTPを設定してテンプレートを編集する場合**
+
+Authentication > Emails > SMTP Settingsで独自のSMTP(Resend, SendGrid等)を設定すると、Email Templatesの中身を編集できるようになります。編集する場合は、初期状態の`{{ .ConfirmationURL }}`を以下の`token_hash`形式に書き換えても構いません(必須ではありません、方法Aのままで動くため)。
 
    **Confirm signup**
    ```html
@@ -62,7 +69,7 @@ URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意�
    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update">パスワードを再設定する</a>
    ```
 
-この設定が済むまでは、`Confirm email`はOFFのままにしておくことを推奨します(ONのままテンプレート未設定だと、サインアップ後にSupabase標準のページへ飛んでしまい、`/auth/confirm`を通らずログインできません)。
+いずれの方法でも、設定が済むまでは`Confirm email`はOFFのままにしておくことを推奨します(Redirect URLs未設定のままONにすると、確認メールのリンクが弾かれることがあります)。
 
 
 ## AI質問と掘り下げチャット
