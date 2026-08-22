@@ -21,7 +21,11 @@ function formatDate(value: string) {
   }).format(date);
 }
 
-function dateKey(value: string | Date) {
+function dateKey(value: string | Date | null | undefined) {
+  if (!value) {
+    return null;
+  }
+
   const date = typeof value === "string" ? new Date(value) : value;
 
   if (Number.isNaN(date.getTime())) {

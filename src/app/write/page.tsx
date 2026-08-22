@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { signOut } from "@/app/login/actions";
 import { DiaryForm } from "@/components/DiaryForm";
 import { isDiaryAiConfigured } from "@/lib/ai/diaryAssistant";
+import { hasSubmittedDiaryToday } from "@/lib/entries/todayEntry";
 import { getDailyQuestion } from "@/lib/questions/dailyQuestion";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -10,6 +12,12 @@ export const dynamic = "force-dynamic";
 
 export default async function WriteDiaryPage() {
   const demoMode = !isSupabaseConfigured();
+  const submittedToday = await hasSubmittedDiaryToday();
+
+  if (submittedToday) {
+    redirect("/");
+  }
+
   const question = await getDailyQuestion();
 
   return (

@@ -189,6 +189,7 @@ export async function submitDiaryEntry(
     }
 
     revalidatePath("/write");
+    revalidatePath("/");
     return stateForResult(data as MatchResult);
   } catch {
     return {
