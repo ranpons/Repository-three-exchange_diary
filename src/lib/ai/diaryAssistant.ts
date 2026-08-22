@@ -33,9 +33,11 @@ export function isDiaryAiConfigured() {
   return Boolean(process.env.HUGGINGFACE_API_KEY);
 }
 
-export function fallbackQuestionFor(date: string) {
+export function fallbackQuestionFor(date: string, variation = 0) {
   const dateNumber = Number(date.replaceAll("-", ""));
-  return FALLBACK_QUESTIONS[dateNumber % FALLBACK_QUESTIONS.length];
+  return FALLBACK_QUESTIONS[
+    (dateNumber + variation) % FALLBACK_QUESTIONS.length
+  ];
 }
 
 function cleanQuestion(value: string, fallback: string) {
@@ -103,11 +105,13 @@ async function requestChatCompletion(
 export async function generateDiaryQuestion({
   date,
   recentQuestions,
+  variation = 0,
 }: {
   date: string;
   recentQuestions: string[];
+  variation?: number;
 }) {
-  const fallback = fallbackQuestionFor(date);
+  const fallback = fallbackQuestionFor(date, variation);
 
   if (!isDiaryAiConfigured()) {
     return { text: fallback, source: "fallback" as const };
@@ -128,7 +132,7 @@ export async function generateDiaryQuestion({
         },
         {
           role: "user",
-          content: `日付: ${date}\n直近の質問とは違う内容にしてください。\n\n直近の質問:\n${recentList}`,
+          content: `日付: ${date}\n候補番号: ${variation + 1}\n直近の質問とは違う内容にしてください。\n\n直近の質問:\n${recentList}`,
         },
       ],
       256,

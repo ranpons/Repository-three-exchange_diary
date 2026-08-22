@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useActionState, useMemo, useRef, useState } from "react";
 
 import { submitDiaryEntry } from "@/app/write/actions";
+import {
+  shuffleDailyQuestion,
+  type QuestionShuffleState,
+} from "@/app/write/questionActions";
 import { DiaryAssistant } from "@/components/DiaryAssistant";
 import { ImagePicker } from "@/components/ImagePicker";
 import {
@@ -11,15 +15,12 @@ import {
   MAX_DIARY_CHARACTERS,
   validateEntry,
 } from "@/lib/entryValidation";
+import type { DailyQuestion } from "@/lib/questions/dailyQuestion";
 
 type DiaryFormProps = {
   aiAssistantEnabled: boolean;
   demoMode: boolean;
-  question: {
-    id: string;
-    text: string;
-    source: "ai" | "fallback" | "manual";
-  };
+  question: DailyQuestion;
 };
 
 function createDemoUserId() {
@@ -37,6 +38,15 @@ export function DiaryForm({
   const [state, formAction, isPending] = useActionState(
     submitDiaryEntry,
     initialSubmissionState,
+  );
+  const initialQuestionShuffleState: QuestionShuffleState = {
+    status: "idle",
+    message: "",
+    question,
+  };
+  const [questionState, shuffleAction, isShufflePending] = useActionState(
+    shuffleDailyQuestion,
+    initialQuestionShuffleState,
   );
   const [body, setBody] = useState("");
   const [image, setImage] = useState<File | null>(null);
@@ -58,6 +68,7 @@ export function DiaryForm({
   );
 
   const submitted = state.status === "waiting" || state.status === "matched";
+  const activeQuestion = questionState.question;
   const visibleErrors = clientErrors.length > 0 ? clientErrors : state.errors;
   const canSubmit = validation.isValid && !isPending;
 
@@ -133,15 +144,53 @@ export function DiaryForm({
   return (
     <section className="diary-panel">
       <div className="question-block">
-        <span className="question-label">TODAY&apos;S QUESTION</span>
-        <p className="question-text">{question.text}</p>
-        <p className="question-source">
-          {question.source === "ai"
-            ? "AIが作成した今日の質問"
-            : question.source === "fallback"
-              ? "固定候補から選んだ今日の質問"
-              : "開発用の質問"}
-        </p>
+        <div className="question-heading-row">
+          <span className="question-label">TODAY&apos;S QUESTION</span>
+          <form action={shuffleAction}>
+            <input
+              name="shuffleIndex"
+              type="hidden"
+              value={activeQuestion.shuffleIndex}
+            />
+            <button
+              className="question-shuffle-button"
+              type="submit"
+              disabled={
+                isShufflePending || activeQuestion.remainingShuffles <= 0
+              }
+            >
+              {isShufflePending
+                ? "お題を変更中..."
+                : activeQuestion.remainingShuffles > 0
+                  ? `お題を変える（残り${activeQuestion.remainingShuffles}回）`
+                  : "変更回数を使い切りました"}
+            </button>
+          </form>
+        </div>
+        <p className="question-text">{activeQuestion.text}</p>
+        <div className="question-meta-row">
+          <p className="question-source">
+            {activeQuestion.source === "ai"
+              ? "AIが作成した今日のお題"
+              : activeQuestion.source === "fallback"
+                ? "固定候補から選んだ今日のお題"
+                : "開発用のお題"}
+          </p>
+          <span>{activeQuestion.shuffleIndex + 1} / 3候補</span>
+        </div>
+        {questionState.message && (
+          <p
+            className={`question-shuffle-message is-${questionState.status}`}
+            role="status"
+          >
+            {questionState.message}
+          </p>
+        )}
+        {activeQuestion.notice && activeQuestion.id !== question.id && (
+          <p className="question-shuffle-message is-error" role="status">
+            {activeQuestion.notice}
+          </p>
+        )}
       </div>
 
       <form
@@ -149,15 +198,16 @@ export function DiaryForm({
         action={formAction}
         onSubmit={validateBeforeSubmit}
       >
-        <input name="questionId" type="hidden" value={question.id} />
+        <input name="questionId" type="hidden" value={activeQuestion.id} />
         {demoMode && (
           <input ref={demoUserIdRef} name="demoUserId" type="hidden" />
         )}
 
         <div className="form-section">
           <DiaryAssistant
+            key={activeQuestion.id}
             enabled={aiAssistantEnabled}
-            question={question.text}
+            question={activeQuestion.text}
             onUseDraft={(draft) => {
               setBody((current) =>
                 [current.trim(), draft.trim()]

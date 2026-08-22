@@ -28,6 +28,7 @@ bashで「npm run dev」を実行する前に、以下の操作が必要です�
 
 1. `.env.local.example`をコピーして`.env.local`を作る
 2. `.env.local`内にある`SUPABASE_URL`と`SUPABASE_PUBLISHABLE_KEY`と`SUPABASE_SECRET_KEY`と`HUGGINGFACE_API_KEY`を書き換える
+3. SupabaseのSQL Editorで`001`から`006`までのSQLを番号順に実行する（すでに`005`まで実行済みなら`006_question_shuffle.sql`だけを実行する）
 
 URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意してください。
 セキュリティの観点から、GitHub上にURLとKEYは記載しません(直接聞いてください)。
@@ -87,6 +88,21 @@ Hugging Face Inference ProvidersのChat Completion APIを、Next.jsのサーバ�
 掘り下げAPI(`/api/ai/follow-up`)はSupabase Authによる利用者確認を追加済みです(ローカル確認モードのみ未ログインでも利用可能)。
 
 
+## お題の変更と最初に開く画面
+
+日記を投稿する前に、その日のお題を一人2回まで変更できます。
+
+- 1日につき「最初のお題」「1回変更後のお題」「2回変更後のお題」の3候補をSupabaseへ保存する。
+- 各候補は最初に必要になった時点で一度だけAI生成し、以後は保存済みの文章を使う。
+- そのため、どの利用者も1回目の変更では同じ第2候補、2回目の変更では同じ第3候補を見る。
+- 変更回数は利用者ごとに保存するため、他の利用者がお題を変更しても自分の残り回数は減らない。
+- 1日1回の投稿制限はお題を変更しても解除されない。
+
+`006_question_shuffle.sql`が、お題候補番号、利用者ごとの変更回数、1日1回の投稿制限を追加します。実ファイルを置いただけではSupabaseへ反映されないため、SQL Editorでの実行が必要です。
+
+ログイン後に`/`を開いた時、その日の日記が未投稿なら`/write`へ自動で移動します。投稿済みなら、これまでどおり自分の日記一覧を表示します。投稿済みの利用者が`/write`を直接開いた場合も、自分の日記一覧へ戻します。
+
+
 ## アカウント作成・ログイン機能の中心ファイル
 src/app/signup/page.tsx              アカウント作成画面
 src/app/signup/actions.ts            サインアップ処理(表示名はuser_metadataに保存)
@@ -111,7 +127,10 @@ src/components/DiaryForm.tsx        本文・同意・投稿ボタン
 src/components/DiaryAssistant.tsx   AIとの掘り下げ会話
 src/components/ImagePicker.tsx      画像選択とプレビュー
 src/app/write/actions.ts            保存・即時交換の呼び出し
+src/app/write/questionActions.ts    お題の変更回数更新と共有候補の取得
 src/app/api/ai/follow-up/route.ts   AIチャットのサーバーAPI(要ログイン)
 src/lib/ai/diaryAssistant.ts        Hugging Face呼び出し
 src/lib/questions/dailyQuestion.ts  日次質問の取得・保存
+src/lib/entries/todayEntry.ts       今日の日記を投稿済みか確認
 src/lib/entryValidation.ts          入力制限の共通判定
+supabase/006_question_shuffle.sql   お題変更と1日1回投稿のデータベース設定
