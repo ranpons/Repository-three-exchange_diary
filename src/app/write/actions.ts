@@ -3,7 +3,9 @@
 import { randomUUID } from "crypto";
 import { revalidatePath } from "next/cache";
 
+import { generateDiaryEmbedding } from "@/lib/ai/diaryEmbedding";
 import {
+  type DiaryCategory,
   type EntryImageMetadata,
   type SubmissionState,
   validateEntry,
@@ -16,7 +18,36 @@ import {
 type MatchResult = {
   status: "waiting" | "matched" | "already_submitted";
   exchange_id: string | null;
+  pool_size?: number;
 };
+
+type ReceivedDiary = {
+  body: string;
+  imageUrl?: string;
+  hasImage: boolean;
+};
+
+type DemoEntry = {
+  id: string;
+  questionId: string;
+  authorId: string;
+  body: string;
+  imageName: string | null;
+  category: DiaryCategory;
+  status: "waiting" | "matched";
+  createdAt: number;
+};
+
+type DemoExchange = {
+  id: string;
+  firstEntryId: string;
+  secondEntryId: string;
+};
+
+// This state only exists while `npm run dev` is running. Supabase takes over
+// automatically after the two environment variables in .env.local are set.
+const demoEntries: DemoEntry[] = [];
+const demoExchanges: DemoExchange[] = [];
 
 function textValue(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value : "";
@@ -42,11 +73,15 @@ function imageMetadata(image: File | null): EntryImageMetadata | null {
   };
 }
 
-function stateForResult(result: MatchResult): SubmissionState {
+function stateForResult(
+  result: MatchResult,
+  receivedDiary?: ReceivedDiary,
+): SubmissionState {
   if (result.status === "waiting") {
+    const poolSize = result.pool_size ?? 1;
     return {
       status: "waiting",
-      message: "日記を保存しました。次の投稿者との交換を待っています。",
+      message: `日記を預かりました。意味の近い日記を探すため、現在${poolSize}件のプールを集めています（交換は6件から始まります）。`,
       errors: [],
     };
   }
@@ -57,6 +92,7 @@ function stateForResult(result: MatchResult): SubmissionState {
       message: "日記を保存し、匿名の相手との交換が成立しました。",
       errors: [],
       exchangeId: result.exchange_id ?? undefined,
+      receivedDiary,
     };
   }
 
@@ -67,11 +103,102 @@ function stateForResult(result: MatchResult): SubmissionState {
   };
 }
 
-function submitDemoEntry(): SubmissionState {
-  return stateForResult({
-    status: "matched",
-    exchange_id: "demo-exchange",
+async function getReceivedDiary(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  exchangeId: string,
+): Promise<ReceivedDiary | undefined> {
+  const { data, error } = await supabase
+    .rpc("get_received_entry_for_exchange", { p_exchange_id: exchangeId })
+    .single();
+
+  if (error || !data) {
+    return undefined;
+  }
+
+  const imagePath = (data as { image_path: string | null }).image_path;
+  let imageUrl: string | undefined;
+
+  if (imagePath) {
+    const { data: signedImage } = await supabase.storage
+      .from("diary-images")
+      .createSignedUrl(imagePath, 60 * 60);
+    imageUrl = signedImage?.signedUrl;
+  }
+
+  return {
+    body: (data as { body: string }).body,
+    imageUrl,
+    hasImage: Boolean(imagePath),
+  };
+}
+
+function submitDemoEntry({
+  questionId,
+  authorId,
+  body,
+  category,
+  imageName,
+}: {
+  questionId: string;
+  authorId: string;
+  body: string;
+  category: DiaryCategory;
+  imageName: string | null;
+}): SubmissionState {
+  const alreadySubmitted = demoEntries.some(
+    (entry) => entry.questionId === questionId && entry.authorId === authorId,
+  );
+
+  if (alreadySubmitted) {
+    return stateForResult({ status: "already_submitted", exchange_id: null });
+  }
+
+  const waitingEntries = demoEntries
+    .filter(
+      (entry) =>
+        entry.questionId === questionId &&
+        entry.status === "waiting" &&
+        entry.authorId !== authorId,
+    )
+    .sort((a, b) => a.createdAt - b.createdAt);
+
+  const poolSize = waitingEntries.length + 1;
+  const entry: DemoEntry = {
+    id: randomUUID(),
+    questionId,
+    authorId,
+    body,
+    imageName,
+    category,
+    status: poolSize >= 6 ? "matched" : "waiting",
+    createdAt: Date.now(),
+  };
+
+  demoEntries.push(entry);
+
+  if (poolSize < 6) {
+    return stateForResult({ status: "waiting", exchange_id: null, pool_size: poolSize });
+  }
+
+  const categoryEntry = waitingEntries.find((candidate) => candidate.category === category);
+  const matchedEntry = categoryEntry ?? waitingEntries[0];
+  entry.status = "matched";
+
+  matchedEntry.status = "matched";
+  const exchangeId = randomUUID();
+  demoExchanges.push({
+    id: exchangeId,
+    firstEntryId: matchedEntry.id,
+    secondEntryId: entry.id,
   });
+
+  return stateForResult(
+    { status: "matched", exchange_id: exchangeId },
+    {
+      body: matchedEntry.body,
+      hasImage: matchedEntry.imageName !== null,
+    },
+  );
 }
 
 function extensionFor(image: File) {
@@ -90,6 +217,7 @@ export async function submitDiaryEntry(
 ): Promise<SubmissionState> {
   const questionId = textValue(formData.get("questionId"));
   const body = textValue(formData.get("body"));
+  const category = textValue(formData.get("category"));
   const privacyAcknowledged = formData.get("privacyAcknowledged") === "on";
   const image = imageValue(formData.get("image"));
 
@@ -103,6 +231,7 @@ export async function submitDiaryEntry(
 
   const validation = validateEntry({
     body,
+    category,
     image: imageMetadata(image),
     privacyAcknowledged,
   });
@@ -126,10 +255,25 @@ export async function submitDiaryEntry(
       };
     }
 
-    return submitDemoEntry();
+    return submitDemoEntry({
+      questionId,
+      authorId: demoUserId,
+      body: validation.normalizedBody,
+      category: validation.category,
+      imageName: image?.name ?? null,
+    });
   }
 
   try {
+    const embedding = await generateDiaryEmbedding(validation.normalizedBody);
+    if (!embedding) {
+      return {
+        status: "error",
+        message: "意味の近い日記を探す準備ができませんでした。少し時間をおいて再試行してください。",
+        errors: [],
+      };
+    }
+
     const supabase = await createSupabaseServerClient();
     const {
       data: { user },
@@ -168,6 +312,8 @@ export async function submitDiaryEntry(
       .rpc("submit_entry_and_match", {
         p_question_id: questionId,
         p_body: validation.normalizedBody,
+        p_category: validation.category,
+        p_embedding: embedding,
         p_image_path: imagePath,
       })
       .single();
@@ -188,9 +334,15 @@ export async function submitDiaryEntry(
       };
     }
 
+    const result = data as MatchResult;
+    const receivedDiary =
+      result.status === "matched" && result.exchange_id
+        ? await getReceivedDiary(supabase, result.exchange_id)
+        : undefined;
+
     revalidatePath("/write");
     revalidatePath("/");
-    return stateForResult(data as MatchResult);
+    return stateForResult(result, receivedDiary);
   } catch {
     return {
       status: "error",

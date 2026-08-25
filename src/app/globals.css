@@ -164,6 +164,35 @@ a {
   line-height: 1.55;
 }
 
+.received-diary {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--teal-soft);
+}
+
+.received-diary > p {
+  margin-top: 8px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.received-diary-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  margin-top: 12px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.received-diary-image-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .demo-banner {
   margin-bottom: 16px;
   border: 1px solid #f0d88a;
@@ -292,7 +321,18 @@ a {
   line-height: 1.65;
 }
 
+.diary-category-select {
+  width: 100%;
+  border: 1px solid #b9c6d2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
 .diary-textarea:focus,
+.diary-category-select:focus,
 .assistant-input:focus,
 .image-input:focus-visible,
 .submit-button:focus-visible,

@@ -34,7 +34,9 @@ URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意�
 セキュリティの観点から、GitHub上にURLとKEYは記載しません(直接聞いてください)。
 **`SUPABASE_URL`の末尾に`/rest/v1/`等のパスを付けないこと。** `@supabase/ssr`のクライアントは渡されたURLに対して`/auth/v1/`や`/rest/v1/`を自動で付け足すため、パス付きで設定すると認証・DB呼び出しが両方とも失敗する。
 接続後は投稿時にSupabase Authの利用者IDを取得し、本文をSupabaseの`entries`へ、画像を非公開の`diary-images`へ保存します。
-即時交換は`submit_entry_and_match`というデータベース関数が一括で行うため、同時投稿でも同じ日記を二重に交換しません。
+交換は`submit_entry_and_match`というデータベース関数が一括で行うため、同時投稿でも同じ日記を二重に交換しません。新しい日記は6件になるまでプールし、カテゴリ一致かつ意味ベクトルの類似度が0.55以上の日記を優先して交換します。該当がなければ、カテゴリをまたいで意味ベクトルが最も近い日記を交換します。
+
+SQLは`supabase/001_diary_submission.sql`、`002_ai_questions.sql`、`003_api_permissions.sql`、`004_exchange_delivery.sql`、`005_semantic_matching.sql`の順に実行してください。すでに001〜004を適用済みの環境には、追加で`005_semantic_matching.sql`を実行します。005はpgvector、カテゴリ、意味ベクトルによる6件プール型の交換を追加します。
 
 
 ## アカウント作成・ログイン
