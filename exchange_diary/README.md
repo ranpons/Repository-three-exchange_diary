@@ -1,110 +1,87 @@
-# ことばの交換日記(仮)
+# 縺薙→縺ｰ縺ｮ莠､謠帶律險・莉ｮ)
 
-匿名交換日記の「日記を書く・投稿する」機能です。
-本文、画像1枚、個人情報に関する確認、投稿後の固定、直前または直後の投稿者との即時交換を扱います。
+蛹ｿ蜷堺ｺ､謠帶律險倥・縲梧律險倥ｒ譖ｸ縺上・謚慕ｨｿ縺吶ｋ縲肴ｩ溯・縺ｧ縺吶・譛ｬ譁・∫判蜒・譫壹∝倶ｺｺ諠・ｱ縺ｫ髢｢縺吶ｋ遒ｺ隱阪∵兜遞ｿ蠕後・蝗ｺ螳壹∫峩蜑阪∪縺溘・逶ｴ蠕後・謚慕ｨｿ閠・→縺ｮ蜊ｳ譎ゆｺ､謠帙ｒ謇ｱ縺・∪縺吶・
 
+## 繝ｭ繝ｼ繧ｫ繝ｫ縺ｧ逕ｻ髱｢繧堤｢ｺ隱阪☆繧・
+謇矩・・莉･荳九・騾壹ｊ縲・
+1. bash縺ｧ莉･荳九ｒ螳溯｡後系pm run dev縲・2. 繝悶Λ繧ｦ繧ｶ縺ｧ [http://localhost:3000/write](http://localhost:3000/write) 繧帝幕縺・
+Supabase繧貞虚菴懊＆縺帙※縺・↑縺・憾諷九〒縺ｯ縲∬・蜍輔〒繝ｭ繝ｼ繧ｫ繝ｫ遒ｺ隱阪Δ繝ｼ繝峨↓縺ｪ繧翫∪縺吶ゅ％縺薙〒縺ｯ莉･荳九ｒ遒ｺ隱阪〒縺阪∪縺吶・
+- 500譁・ｭ嶺ｸ企剞
+- 逕ｻ蜒・譫壹・5MB繝ｻJPEG/PNG/WebP縺ｮ蛻ｶ髯・- 蛟倶ｺｺ諠・ｱ縺ｸ縺ｮ豕ｨ諢上→遒ｺ隱阪メ繧ｧ繝・け
+- 謚慕ｨｿ蠕後・邱ｨ髮・ｸ榊庄逕ｻ髱｢
+- 莠後▽縺ｮ逡ｰ縺ｪ繧九ヶ繝ｩ繧ｦ繧ｶ繝励Ο繝輔ぃ繧､繝ｫ縺ｧ縺ｮ莠､謠帛ｾ・■繝ｻ莠､謠帶・遶・
+遒ｺ隱咲畑繝・・繧ｿ縺ｯ髢狗匱繧ｵ繝ｼ繝舌・繧呈ｭ｢繧√ｋ縺ｨ豸医∴縺ｾ縺吶ょｮ滄圀縺ｮ菫晏ｭ倥ｄ蜿怜叙逕ｻ髱｢縺ｯSupabase謗･邯壼ｾ後↓陦後＞縺ｾ縺吶・
 
-## ローカルで画面を確認する
+## Supabase繧呈磁邯壹☆繧・
+bash縺ｧ縲系pm run dev縲阪ｒ螳溯｡後☆繧句燕縺ｫ縲∽ｻ･荳九・謫堺ｽ懊′蠢・ｦ√〒縺吶・
+1. `.env.local.example`繧偵さ繝斐・縺励※`.env.local`繧剃ｽ懊ｋ
+2. `.env.local`蜀・↓縺ゅｋ`SUPABASE_URL`縺ｨ`SUPABASE_PUBLISHABLE_KEY`縺ｨ`SUPABASE_SECRET_KEY`縺ｨ`HUGGINGFACE_API_KEY`繧呈嶌縺肴鋤縺医ｋ
+3. Supabase縺ｮSQL Editor縺ｧ`001`縺九ｉ`006`縺ｾ縺ｧ縺ｮSQL繧堤分蜿ｷ鬆・↓螳溯｡後☆繧具ｼ医☆縺ｧ縺ｫ`005`縺ｾ縺ｧ螳溯｡梧ｸ医∩縺ｪ繧荏006_question_shuffle.sql`縺縺代ｒ螳溯｡後☆繧具ｼ・
+URL縺ｨKEY縺ｯ蜴ｳ驥阪↓謇ｱ縺・％縺ｨ縲らｵｶ蟇ｾ縺ｫ貍乗ｴｩ縺励↑縺・ｈ縺・↓縲∵ｳｨ諢上＠縺ｦ縺上□縺輔＞縲・繧ｻ繧ｭ繝･繝ｪ繝・ぅ縺ｮ隕ｳ轤ｹ縺九ｉ縲；itHub荳翫↓URL縺ｨKEY縺ｯ險倩ｼ峨＠縺ｾ縺帙ｓ(逶ｴ謗･閨槭＞縺ｦ縺上□縺輔＞)縲・**`SUPABASE_URL`縺ｮ譛ｫ蟆ｾ縺ｫ`/rest/v1/`遲峨・繝代せ繧剃ｻ倥￠縺ｪ縺・％縺ｨ縲・* `@supabase/ssr`縺ｮ繧ｯ繝ｩ繧､繧｢繝ｳ繝医・貂｡縺輔ｌ縺欟RL縺ｫ蟇ｾ縺励※`/auth/v1/`繧Я/rest/v1/`繧定・蜍輔〒莉倥￠雜ｳ縺吶◆繧√√ヱ繧ｹ莉倥″縺ｧ險ｭ螳壹☆繧九→隱崎ｨｼ繝ｻDB蜻ｼ縺ｳ蜃ｺ縺励′荳｡譁ｹ縺ｨ繧ょ､ｱ謨励☆繧九・謗･邯壼ｾ後・謚慕ｨｿ譎ゅ↓Supabase Auth縺ｮ蛻ｩ逕ｨ閠・D繧貞叙蠕励＠縲∵悽譁・ｒSupabase縺ｮ`entries`縺ｸ縲∫判蜒上ｒ髱槫・髢九・`diary-images`縺ｸ菫晏ｭ倥＠縺ｾ縺吶・莠､謠帙・`submit_entry_and_match`縺ｨ縺・≧繝・・繧ｿ繝吶・繧ｹ髢｢謨ｰ縺御ｸ諡ｬ縺ｧ陦後≧縺溘ａ縲∝酔譎よ兜遞ｿ縺ｧ繧ょ酔縺俶律險倥ｒ莠碁㍾縺ｫ莠､謠帙＠縺ｾ縺帙ｓ縲よ眠縺励＞譌･險倥・6莉ｶ縺ｫ縺ｪ繧九∪縺ｧ繝励・繝ｫ縺励√き繝・ざ繝ｪ荳閾ｴ縺九▽諢丞袖繝吶け繝医Ν縺ｮ鬘樔ｼｼ蠎ｦ縺・.55莉･荳翫・譌･險倥ｒ蜆ｪ蜈医＠縺ｦ莠､謠帙＠縺ｾ縺吶りｩｲ蠖薙′縺ｪ縺代ｌ縺ｰ縲√き繝・ざ繝ｪ繧偵∪縺溘＞縺ｧ諢丞袖繝吶け繝医Ν縺梧怙繧りｿ代＞譌･險倥ｒ莠､謠帙＠縺ｾ縺吶・
+SQL縺ｯ`supabase/001_diary_submission.sql`縲～002_ai_questions.sql`縲～003_api_permissions.sql`縲～004_exchange_delivery.sql`縲～005_semantic_matching.sql`縺ｮ鬆・↓螳溯｡後＠縺ｦ縺上□縺輔＞縲ゅ☆縺ｧ縺ｫ001縲・04繧帝←逕ｨ貂医∩縺ｮ迺ｰ蠅・↓縺ｯ縲∬ｿｽ蜉縺ｧ`005_semantic_matching.sql`繧貞ｮ溯｡後＠縺ｾ縺吶・05縺ｯpgvector縲√き繝・ざ繝ｪ縲∵э蜻ｳ繝吶け繝医Ν縺ｫ繧医ｋ6莉ｶ繝励・繝ｫ蝙九・莠､謠帙ｒ霑ｽ蜉縺励∪縺吶・
 
-手順は以下の通り。
+## 繧｢繧ｫ繧ｦ繝ｳ繝井ｽ懈・繝ｻ繝ｭ繧ｰ繧､繝ｳ
 
-1. bashで以下を実行「npm run dev」
-2. ブラウザで [http://localhost:3000/write](http://localhost:3000/write) を開く
+繝｡繝ｼ繝ｫ+繝代せ繝ｯ繝ｼ繝峨〒繧｢繧ｫ繧ｦ繝ｳ繝井ｽ懈・繝ｻ繝ｭ繧ｰ繧､繝ｳ繝ｻ繝ｭ繧ｰ繧｢繧ｦ繝医・繝代せ繝ｯ繝ｼ繝牙・險ｭ螳壹′縺ｧ縺阪∪縺吶り｡ｨ遉ｺ蜷阪・Supabase Auth縺ｮ`user_metadata`縺ｫ菫晏ｭ倥＠縲∵悽蜷阪・謖√■縺ｾ縺帙ｓ縲・
+- `/write`縺ｯ譛ｪ繝ｭ繧ｰ繧､繝ｳ縺縺ｨ繧｢繧ｯ繧ｻ繧ｹ縺ｧ縺阪★縲～/login`縺ｸ閾ｪ蜍輔Μ繝繧､繝ｬ繧ｯ繝医＆繧後∪縺・`src/proxy.ts`縲¨ext.js 16縺ｮ Proxy 讖溯・)
+- 繝代せ繝ｯ繝ｼ繝峨・8譁・ｭ嶺ｻ･荳翫√°縺､闍ｱ蟄励→謨ｰ蟄励ｒ縺昴ｌ縺槭ｌ1譁・ｭ嶺ｻ･荳雁性繧蠢・ｦ√′縺ゅｊ縺ｾ縺・`src/lib/authValidation.ts`)
+- Supabase辟｡譁呎棧縺ｮ繝・ヵ繧ｩ繝ｫ繝・MTP縺ｯ繝｡繝ｼ繝ｫ騾∽ｿ｡縺ｮ繝ｬ繝ｼ繝亥宛髯舌′蜴ｳ縺励＞縺溘ａ縲∫洒譎る俣縺ｫ菴募ｺｦ繧ゅし繧､繝ｳ繧｢繝・・/繝代せ繝ｯ繝ｼ繝牙・險ｭ螳壹ｒ隧ｦ縺吶→`email rate limit exceeded`繧ｨ繝ｩ繝ｼ縺ｫ縺ｪ繧九％縺ｨ縺後≠繧翫∪縺・螳溯｣・・荳榊・蜷医〒縺ｯ縺ゅｊ縺ｾ縺帙ｓ)
 
-Supabaseを動作させていない状態では、自動でローカル確認モードになります。ここでは以下を確認できます。
+### 繝｡繝ｼ繝ｫ遒ｺ隱・Confirm email)繧呈怏蜉ｹ縺ｫ縺吶ｋ蝣ｴ蜷医・險ｭ螳・
+繧ｵ繧､繝ｳ繧｢繝・・遒ｺ隱阪・繝代せ繝ｯ繝ｼ繝牙・險ｭ螳壹・縲√←縺｡繧峨ｂSupabase縺九ｉ騾√ｉ繧後ｋ繝｡繝ｼ繝ｫ縺ｮ繝ｪ繝ｳ繧ｯ縺形/auth/confirm`(`src/app/auth/confirm/route.ts`)縺ｫ逹蝨ｰ縺吶ｋ蜑肴署縺ｧ螳溯｣・＠縺ｦ縺・∪縺吶Ａ/auth/confirm`縺ｯ**繧ｫ繧ｹ繧ｿ繝SMTP譛ｪ險ｭ螳壹・繝・ヵ繧ｩ繝ｫ繝医ユ繝ｳ繝励Ξ繝ｼ繝・`code`繝代Λ繝｡繝ｼ繧ｿ譁ｹ蠑・縺ｨ縲√ユ繝ｳ繝励Ξ繝ｼ繝医ｒ繧ｫ繧ｹ繧ｿ繝槭う繧ｺ縺励◆蝣ｴ蜷・`token_hash`譁ｹ蠑・縺ｮ荳｡譁ｹ縺ｫ蟇ｾ蠢・*縺励※縺・ｋ縺ｮ縺ｧ縲∽ｻ･荳九・縺・■縺ｩ縺｡繧峨°繧帝∈縺ｹ縺ｾ縺吶・
+**譁ｹ豕柊: 繧ｫ繧ｹ繧ｿ繝SMTP繧定ｨｭ螳壹＠縺ｪ縺・縺頑焔霆ｽ)**
 
-- 500文字上限
-- 画像1枚・5MB・JPEG/PNG/WebPの制限
-- 個人情報への注意と確認チェック
-- 投稿後の編集不可画面
-- 二つの異なるブラウザプロファイルでの交換待ち・交換成立
+Supabase辟｡譁吶・繝ｩ繝ｳ縺ｯ繝・ヵ繧ｩ繝ｫ繝医・繝｡繝ｼ繝ｫ騾∽ｿ｡縺ｮ縺ｾ縺ｾ縺縺ｨ**Email Templates縺ｮ荳ｭ霄ｫ繧堤ｷｨ髮・〒縺阪∪縺帙ｓ**(縲郡et up custom SMTP to edit templates縲阪→陦ｨ遉ｺ縺輔ｌ繧・縲らｷｨ髮・〒縺阪↑縺上※繧ゅ√ョ繝輔か繝ｫ繝医ユ繝ｳ繝励Ξ繝ｼ繝・`{{ .ConfirmationURL }}`)縺ｮ繝ｪ繝ｳ繧ｯ縺ｯSupabase蛛ｴ縺ｮ遒ｺ隱阪・繝ｼ繧ｸ繧堤ｵ檎罰縺励◆縺ゅ→`code`繝代Λ繝｡繝ｼ繧ｿ莉倥″縺ｧ`/auth/confirm`縺ｫ謌ｻ縺｣縺ｦ縺上ｋ縺溘ａ縲・*繝・Φ繝励Ξ繝ｼ繝医ｒ荳蛻・＞縺倥ｉ縺ｪ縺上※繧ゅ％縺ｮ縺ｾ縺ｾ蜍輔″縺ｾ縺・*縲ゆｻ･荳九・2轤ｹ縺縺題ｨｭ螳壹＠縺ｦ縺上□縺輔＞縲・
+1. **Authentication > Sign In / Providers > Email > 縲靴onfirm email縲阪ｒON**縺ｫ縺吶ｋ
+2. **Authentication > URL Configuration > Redirect URLs** 縺ｫ縲√い繝励Μ縺ｮURL(萓・ `http://localhost:3000/**`縲∵悽逡ｪURL縺後≠繧後・縺昴ｌ繧・繧定ｿｽ蜉縺吶ｋ
 
-確認用データは開発サーバーを止めると消えます。実際の保存や受取画面はSupabase接続後に行います。
+**譁ｹ豕稗: 繧ｫ繧ｹ繧ｿ繝SMTP繧定ｨｭ螳壹＠縺ｦ繝・Φ繝励Ξ繝ｼ繝医ｒ邱ｨ髮・☆繧句ｴ蜷・*
 
-
-## Supabaseを接続する
-
-bashで「npm run dev」を実行する前に、以下の操作が必要です。
-
-1. `.env.local.example`をコピーして`.env.local`を作る
-2. `.env.local`内にある`SUPABASE_URL`と`SUPABASE_PUBLISHABLE_KEY`と`SUPABASE_SECRET_KEY`と`HUGGINGFACE_API_KEY`を書き換える
-
-URLとKEYは厳重に扱うこと。絶対に漏洩しないように、注意してください。
-セキュリティの観点から、GitHub上にURLとKEYは記載しません(直接聞いてください)。
-**`SUPABASE_URL`の末尾に`/rest/v1/`等のパスを付けないこと。** `@supabase/ssr`のクライアントは渡されたURLに対して`/auth/v1/`や`/rest/v1/`を自動で付け足すため、パス付きで設定すると認証・DB呼び出しが両方とも失敗する。
-接続後は投稿時にSupabase Authの利用者IDを取得し、本文をSupabaseの`entries`へ、画像を非公開の`diary-images`へ保存します。
-即時交換は`submit_entry_and_match`というデータベース関数が一括で行うため、同時投稿でも同じ日記を二重に交換しません。
-
-
-## アカウント作成・ログイン
-
-メール+パスワードでアカウント作成・ログイン・ログアウト・パスワード再設定ができます。表示名はSupabase Authの`user_metadata`に保存し、本名は持ちません。
-
-- `/write`は未ログインだとアクセスできず、`/login`へ自動リダイレクトされます(`src/proxy.ts`、Next.js 16の Proxy 機能)
-- パスワードは8文字以上、かつ英字と数字をそれぞれ1文字以上含む必要があります(`src/lib/authValidation.ts`)
-- Supabase無料枠のデフォルトSMTPはメール送信のレート制限が厳しいため、短時間に何度もサインアップ/パスワード再設定を試すと`email rate limit exceeded`エラーになることがあります(実装の不具合ではありません)
-
-### メール確認(Confirm email)を有効にする場合の設定
-
-サインアップ確認・パスワード再設定は、どちらもSupabaseから送られるメールのリンクが`/auth/confirm`(`src/app/auth/confirm/route.ts`)に着地する前提で実装しています。これを機能させるには、Supabaseダッシュボードで以下の設定が必要です(いずれもプロジェクトの管理権限が必要な操作です)。
-
-1. **Authentication > Sign In / Providers > Email > 「Confirm email」をON**にする
-2. **Authentication > URL Configuration > Redirect URLs** に、アプリのURL(例: `http://localhost:3000/**`、本番URLがあればそれも)を追加する
-3. **Authentication > Email Templates** で、以下の2つのテンプレートのリンクを書き換える(初期状態は`{{ .ConfirmationURL }}`というSupabase側のURLになっているため、`token_hash`を使う形式に変更する必要がある)
-
+Authentication > Emails > SMTP Settings縺ｧ迢ｬ閾ｪ縺ｮSMTP(Resend, SendGrid遲・繧定ｨｭ螳壹☆繧九→縲・mail Templates縺ｮ荳ｭ霄ｫ繧堤ｷｨ髮・〒縺阪ｋ繧医≧縺ｫ縺ｪ繧翫∪縺吶らｷｨ髮・☆繧句ｴ蜷医・縲∝・譛溽憾諷九・`{{ .ConfirmationURL }}`繧剃ｻ･荳九・`token_hash`蠖｢蠑上↓譖ｸ縺肴鋤縺医※繧よｧ九＞縺ｾ縺帙ｓ(蠢・医〒縺ｯ縺ゅｊ縺ｾ縺帙ｓ縲∵婿豕柊縺ｮ縺ｾ縺ｾ縺ｧ蜍輔￥縺溘ａ)縲・
    **Confirm signup**
    ```html
-   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/write">アカウントを確認する</a>
+   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/write">繧｢繧ｫ繧ｦ繝ｳ繝医ｒ遒ｺ隱阪☆繧・/a>
    ```
 
    **Reset Password**
    ```html
-   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update">パスワードを再設定する</a>
+   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update">繝代せ繝ｯ繝ｼ繝峨ｒ蜀崎ｨｭ螳壹☆繧・/a>
    ```
 
-この設定が済むまでは、`Confirm email`はOFFのままにしておくことを推奨します(ONのままテンプレート未設定だと、サインアップ後にSupabase標準のページへ飛んでしまい、`/auth/confirm`を通らずログインできません)。
+縺・★繧後・譁ｹ豕輔〒繧ゅ∬ｨｭ螳壹′貂医・縺ｾ縺ｧ縺ｯ`Confirm email`縺ｯOFF縺ｮ縺ｾ縺ｾ縺ｫ縺励※縺翫￥縺薙→繧呈耳螂ｨ縺励∪縺・Redirect URLs譛ｪ險ｭ螳壹・縺ｾ縺ｾON縺ｫ縺吶ｋ縺ｨ縲∫｢ｺ隱阪Γ繝ｼ繝ｫ縺ｮ繝ｪ繝ｳ繧ｯ縺悟ｼｾ縺九ｌ繧九％縺ｨ縺後≠繧翫∪縺・縲・
 
+## AI雉ｪ蝠上→謗倥ｊ荳九￡繝√Ε繝・ヨ
 
-## AI質問と掘り下げチャット
+Hugging Face Inference Providers縺ｮChat Completion API繧偵¨ext.js縺ｮ繧ｵ繝ｼ繝舌・蛛ｴ縺九ｉ蜻ｼ縺ｳ蜃ｺ縺励∪縺吶ゅヨ繝ｼ繧ｯ繝ｳ縺ｯ繝悶Λ繧ｦ繧ｶ縺ｸ貂｡縺励∪縺帙ｓ縲・
+- 縺昴・譌･縺ｮ雉ｪ蝠上′Supabase縺ｫ縺ゅｌ縺ｰ縲∝・蜩｡縺ｫ蜷後§雉ｪ蝠上ｒ陦ｨ遉ｺ縺吶ｋ縲・- 縺ｪ縺代ｌ縺ｰAI縺御ｸ縺､逕滓・縺励～questions`縺ｸ菫晏ｭ倥☆繧九・- AI縺悟茜逕ｨ縺ｧ縺阪↑縺・ｴ蜷医・縲∝崋螳壼呵｣懊°繧芽ｳｪ蝠上ｒ驕ｸ繧薙〒菫晏ｭ倥☆繧九・- 謗倥ｊ荳九￡繝√Ε繝・ヨ縺ｯ譛螟ｧ6蝗樒ｭ斐〒縲∽ｼ夊ｩｱ閾ｪ菴薙・Supabase縺ｸ菫晏ｭ倥＠縺ｪ縺・・- 莨夊ｩｱ縺ｧ譖ｸ縺・◆閾ｪ蛻・・蝗樒ｭ斐□縺代ｒ譌･險俶悽譁・∈霑ｽ蜉縺ｧ縺阪ｋ縲・
+`SUPABASE_SECRET_KEY`縺ｨ`HUGGINGFACE_API_KEY`縺ｯ繧ｵ繝ｼ繝舌・蟆ら畑縺ｧ縺吶・螳溷､繧竪itHub縲∫判髱｢縲√け繝ｩ繧､繧｢繝ｳ繝育畑繧ｳ繝ｼ繝峨∈險倩ｼ峨＠縺ｪ縺・〒縺上□縺輔＞縲・謗倥ｊ荳九￡API(`/api/ai/follow-up`)縺ｯSupabase Auth縺ｫ繧医ｋ蛻ｩ逕ｨ閠・｢ｺ隱阪ｒ霑ｽ蜉貂医∩縺ｧ縺・繝ｭ繝ｼ繧ｫ繝ｫ遒ｺ隱阪Δ繝ｼ繝峨・縺ｿ譛ｪ繝ｭ繧ｰ繧､繝ｳ縺ｧ繧ょ茜逕ｨ蜿ｯ閭ｽ)縲・
 
-Hugging Face Inference ProvidersのChat Completion APIを、Next.jsのサーバー側から呼び出します。トークンはブラウザへ渡しません。
+## 縺企｡後・螟画峩縺ｨ譛蛻昴↓髢九￥逕ｻ髱｢
 
-- その日の質問がSupabaseにあれば、全員に同じ質問を表示する。
-- なければAIが一つ生成し、`questions`へ保存する。
-- AIが利用できない場合は、固定候補から質問を選んで保存する。
-- 掘り下げチャットは最大6回答で、会話自体はSupabaseへ保存しない。
-- 会話で書いた自分の回答だけを日記本文へ追加できる。
+譌･險倥ｒ謚慕ｨｿ縺吶ｋ蜑阪↓縲√◎縺ｮ譌･縺ｮ縺企｡後ｒ荳莠ｺ2蝗槭∪縺ｧ螟画峩縺ｧ縺阪∪縺吶・
+- 1譌･縺ｫ縺､縺阪梧怙蛻昴・縺企｡後阪・蝗槫､画峩蠕後・縺企｡後阪・蝗槫､画峩蠕後・縺企｡後阪・3蛟呵｣懊ｒSupabase縺ｸ菫晏ｭ倥☆繧九・- 蜷・呵｣懊・譛蛻昴↓蠢・ｦ√↓縺ｪ縺｣縺滓凾轤ｹ縺ｧ荳蠎ｦ縺縺羨I逕滓・縺励∽ｻ･蠕後・菫晏ｭ俶ｸ医∩縺ｮ譁・ｫ繧剃ｽｿ縺・・- 縺昴・縺溘ａ縲√←縺ｮ蛻ｩ逕ｨ閠・ｂ1蝗樒岼縺ｮ螟画峩縺ｧ縺ｯ蜷後§隨ｬ2蛟呵｣懊・蝗樒岼縺ｮ螟画峩縺ｧ縺ｯ蜷後§隨ｬ3蛟呵｣懊ｒ隕九ｋ縲・- 螟画峩蝗樊焚縺ｯ蛻ｩ逕ｨ閠・＃縺ｨ縺ｫ菫晏ｭ倥☆繧九◆繧√∽ｻ悶・蛻ｩ逕ｨ閠・′縺企｡後ｒ螟画峩縺励※繧り・蛻・・谿九ｊ蝗樊焚縺ｯ貂帙ｉ縺ｪ縺・・- 1譌･1蝗槭・謚慕ｨｿ蛻ｶ髯舌・縺企｡後ｒ螟画峩縺励※繧りｧ｣髯､縺輔ｌ縺ｪ縺・・
+`006_question_shuffle.sql`縺後√♀鬘悟呵｣懃分蜿ｷ縲∝茜逕ｨ閠・＃縺ｨ縺ｮ螟画峩蝗樊焚縲・譌･1蝗槭・謚慕ｨｿ蛻ｶ髯舌ｒ霑ｽ蜉縺励∪縺吶ょｮ溘ヵ繧｡繧､繝ｫ繧堤ｽｮ縺・◆縺縺代〒縺ｯSupabase縺ｸ蜿肴丐縺輔ｌ縺ｪ縺・◆繧√ヾQL Editor縺ｧ縺ｮ螳溯｡後′蠢・ｦ√〒縺吶・
+繝ｭ繧ｰ繧､繝ｳ蠕後↓`/`繧帝幕縺・◆譎ゅ√◎縺ｮ譌･縺ｮ譌･險倥′譛ｪ謚慕ｨｿ縺ｪ繧荏/write`縺ｸ閾ｪ蜍輔〒遘ｻ蜍輔＠縺ｾ縺吶よ兜遞ｿ貂医∩縺ｪ繧峨√％繧後∪縺ｧ縺ｩ縺翫ｊ閾ｪ蛻・・譌･險倅ｸ隕ｧ繧定｡ｨ遉ｺ縺励∪縺吶よ兜遞ｿ貂医∩縺ｮ蛻ｩ逕ｨ閠・′`/write`繧堤峩謗･髢九＞縺溷ｴ蜷医ｂ縲∬・蛻・・譌･險倅ｸ隕ｧ縺ｸ謌ｻ縺励∪縺吶・
 
-`SUPABASE_SECRET_KEY`と`HUGGINGFACE_API_KEY`はサーバー専用です。
-実値をGitHub、画面、クライアント用コードへ記載しないでください。
-掘り下げAPI(`/api/ai/follow-up`)はSupabase Authによる利用者確認を追加済みです(ローカル確認モードのみ未ログインでも利用可能)。
+## 繧｢繧ｫ繧ｦ繝ｳ繝井ｽ懈・繝ｻ繝ｭ繧ｰ繧､繝ｳ讖溯・縺ｮ荳ｭ蠢・ヵ繧｡繧､繝ｫ
+src/app/signup/page.tsx              繧｢繧ｫ繧ｦ繝ｳ繝井ｽ懈・逕ｻ髱｢
+src/app/signup/actions.ts            繧ｵ繧､繝ｳ繧｢繝・・蜃ｦ逅・陦ｨ遉ｺ蜷阪・user_metadata縺ｫ菫晏ｭ・
+src/app/login/page.tsx               繝ｭ繧ｰ繧､繝ｳ逕ｻ髱｢
+src/app/login/actions.ts             繝ｭ繧ｰ繧､繝ｳ蜃ｦ逅・・繝ｭ繧ｰ繧｢繧ｦ繝亥・逅・src/app/reset-password/page.tsx      繝代せ繝ｯ繝ｼ繝牙・險ｭ螳・繝｡繝ｼ繝ｫ騾∽ｿ｡)逕ｻ髱｢
+src/app/reset-password/actions.ts    蜀崎ｨｭ螳壹Γ繝ｼ繝ｫ騾∽ｿ｡蜃ｦ逅・src/app/reset-password/update/page.tsx     譁ｰ繝代せ繝ｯ繝ｼ繝芽ｨｭ螳夂判髱｢
+src/app/reset-password/update/actions.ts   譁ｰ繝代せ繝ｯ繝ｼ繝画峩譁ｰ蜃ｦ逅・src/app/auth/confirm/route.ts        繧ｵ繧､繝ｳ繧｢繝・・遒ｺ隱阪・繝代せ繝ｯ繝ｼ繝牙・險ｭ螳壹Γ繝ｼ繝ｫ縺ｮ蜈ｱ騾壹・蜿励￠逧ｿ
+src/components/SignupForm.tsx        繧｢繧ｫ繧ｦ繝ｳ繝井ｽ懈・繝輔か繝ｼ繝
+src/components/LoginForm.tsx         繝ｭ繧ｰ繧､繝ｳ繝輔か繝ｼ繝
+src/components/ResetPasswordForm.tsx 蜀崎ｨｭ螳壹Γ繝ｼ繝ｫ騾∽ｿ｡繝輔か繝ｼ繝
+src/components/UpdatePasswordForm.tsx 譁ｰ繝代せ繝ｯ繝ｼ繝牙・蜉帙ヵ繧ｩ繝ｼ繝
+src/lib/authValidation.ts            繝｡繝ｼ繝ｫ繝ｻ繝代せ繝ｯ繝ｼ繝峨・陦ｨ遉ｺ蜷阪・蜈･蜉帙メ繧ｧ繝・け
+src/lib/siteOrigin.ts                繝｡繝ｼ繝ｫ縺ｮ繝ｪ繝ｳ繧ｯ逕滓・縺ｫ菴ｿ縺・・繧ｵ繧､繝・RL縺ｮ隗｣豎ｺ
+src/proxy.ts                         譛ｪ繝ｭ繧ｰ繧､繝ｳ譎ゅ↓/write縺ｸ縺ｮ繧｢繧ｯ繧ｻ繧ｹ繧・login縺ｸ繝ｪ繝繧､繝ｬ繧ｯ繝・
+## 謚慕ｨｿ讖溯・縺ｮ荳ｭ蠢・ヵ繧｡繧､繝ｫ
+src/app/write/page.tsx              謚慕ｨｿ逕ｻ髱｢縺ｮ蜈･蜿｣
+src/components/DiaryForm.tsx        譛ｬ譁・・蜷梧э繝ｻ謚慕ｨｿ繝懊ち繝ｳ
+src/components/DiaryAssistant.tsx   AI縺ｨ縺ｮ謗倥ｊ荳九￡莨夊ｩｱ
+src/components/ImagePicker.tsx      逕ｻ蜒城∈謚槭→繝励Ξ繝薙Η繝ｼ
+src/app/write/actions.ts            菫晏ｭ倥・蜊ｳ譎ゆｺ､謠帙・蜻ｼ縺ｳ蜃ｺ縺・src/app/write/questionActions.ts    縺企｡後・螟画峩蝗樊焚譖ｴ譁ｰ縺ｨ蜈ｱ譛牙呵｣懊・蜿門ｾ・src/app/api/ai/follow-up/route.ts   AI繝√Ε繝・ヨ縺ｮ繧ｵ繝ｼ繝舌・API(隕√Ο繧ｰ繧､繝ｳ)
+src/lib/ai/diaryAssistant.ts        Hugging Face蜻ｼ縺ｳ蜃ｺ縺・src/lib/questions/dailyQuestion.ts  譌･谺｡雉ｪ蝠上・蜿門ｾ励・菫晏ｭ・src/lib/entries/todayEntry.ts       莉頑律縺ｮ譌･險倥ｒ謚慕ｨｿ貂医∩縺狗｢ｺ隱・src/lib/entryValidation.ts          蜈･蜉帛宛髯舌・蜈ｱ騾壼愛螳・supabase/006_question_shuffle.sql   縺企｡悟､画峩縺ｨ1譌･1蝗樊兜遞ｿ縺ｮ繝・・繧ｿ繝吶・繧ｹ險ｭ螳・
 
-
-## アカウント作成・ログイン機能の中心ファイル
-src/app/signup/page.tsx              アカウント作成画面
-src/app/signup/actions.ts            サインアップ処理(表示名はuser_metadataに保存)
-src/app/login/page.tsx               ログイン画面
-src/app/login/actions.ts             ログイン処理・ログアウト処理
-src/app/reset-password/page.tsx      パスワード再設定(メール送信)画面
-src/app/reset-password/actions.ts    再設定メール送信処理
-src/app/reset-password/update/page.tsx     新パスワード設定画面
-src/app/reset-password/update/actions.ts   新パスワード更新処理
-src/app/auth/confirm/route.ts        サインアップ確認・パスワード再設定メールの共通の受け皿
-src/components/SignupForm.tsx        アカウント作成フォーム
-src/components/LoginForm.tsx         ログインフォーム
-src/components/ResetPasswordForm.tsx 再設定メール送信フォーム
-src/components/UpdatePasswordForm.tsx 新パスワード入力フォーム
-src/lib/authValidation.ts            メール・パスワード・表示名の入力チェック
-src/lib/siteOrigin.ts                メールのリンク生成に使う自サイトURLの解決
-src/proxy.ts                         未ログイン時に/writeへのアクセスを/loginへリダイレクト
-
-## 投稿機能の中心ファイル
-src/app/write/page.tsx              投稿画面の入口
-src/components/DiaryForm.tsx        本文・同意・投稿ボタン
-src/components/DiaryAssistant.tsx   AIとの掘り下げ会話
-src/components/ImagePicker.tsx      画像選択とプレビュー
-src/app/write/actions.ts            保存・即時交換の呼び出し
-src/app/api/ai/follow-up/route.ts   AIチャットのサーバーAPI(要ログイン)
-src/lib/ai/diaryAssistant.ts        Hugging Face呼び出し
-src/lib/questions/dailyQuestion.ts  日次質問の取得・保存
-src/lib/entryValidation.ts          入力制限の共通判定

@@ -1,6 +1,17 @@
 export const MAX_DIARY_CHARACTERS = 500;
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
+export const DIARY_CATEGORIES = [
+  "daily",
+  "work_school",
+  "relationships",
+  "hobbies",
+  "wellbeing",
+  "other",
+] as const;
+
+export type DiaryCategory = (typeof DIARY_CATEGORIES)[number];
+
 export const ACCEPTED_IMAGE_TYPES = [
   "image/jpeg",
   "image/png",
@@ -15,6 +26,7 @@ export type EntryImageMetadata = {
 
 export type EntryValidationInput = {
   body: string;
+  category: string;
   image: EntryImageMetadata | null;
   privacyAcknowledged: boolean;
 };
@@ -24,6 +36,11 @@ export type SubmissionState = {
   message: string;
   errors: string[];
   exchangeId?: string;
+  receivedDiary?: {
+    body: string;
+    imageUrl?: string;
+    hasImage: boolean;
+  };
 };
 
 export const initialSubmissionState: SubmissionState = {
@@ -34,6 +51,7 @@ export const initialSubmissionState: SubmissionState = {
 
 export function validateEntry({
   body,
+  category,
   image,
   privacyAcknowledged,
 }: EntryValidationInput) {
@@ -46,6 +64,10 @@ export function validateEntry({
 
   if (normalizedBody.length > MAX_DIARY_CHARACTERS) {
     errors.push(`本文は${MAX_DIARY_CHARACTERS}文字以内にしてください。`);
+  }
+
+  if (!DIARY_CATEGORIES.includes(category as DiaryCategory)) {
+    errors.push("日記のカテゴリを選択してください。");
   }
 
   if (
@@ -69,6 +91,7 @@ export function validateEntry({
     isValid: errors.length === 0,
     errors,
     normalizedBody,
+    category: category as DiaryCategory,
   };
 }
 

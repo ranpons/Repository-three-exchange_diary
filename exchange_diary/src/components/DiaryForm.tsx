@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState, useMemo, useRef, useState } from "react";
 
 import { submitDiaryEntry } from "@/app/write/actions";
 import { DiaryAssistant } from "@/components/DiaryAssistant";
 import { ImagePicker } from "@/components/ImagePicker";
 import {
+  DIARY_CATEGORIES,
   initialSubmissionState,
   MAX_DIARY_CHARACTERS,
   validateEntry,
@@ -38,6 +40,7 @@ export function DiaryForm({
     initialSubmissionState,
   );
   const [body, setBody] = useState("");
+  const [category, setCategory] = useState("");
   const [image, setImage] = useState<File | null>(null);
   const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
   const [clientErrors, setClientErrors] = useState<string[]>([]);
@@ -47,13 +50,14 @@ export function DiaryForm({
     () =>
       validateEntry({
         body,
+        category,
         image:
           image === null
             ? null
             : { name: image.name, size: image.size, type: image.type },
         privacyAcknowledged,
       }),
-    [body, image, privacyAcknowledged],
+    [body, category, image, privacyAcknowledged],
   );
 
   const submitted = state.status === "waiting" || state.status === "matched";
@@ -99,8 +103,28 @@ export function DiaryForm({
         <h2>{matched ? "交換が成立しました" : "日記を預かりました"}</h2>
         <p>{state.message}</p>
         <div className="notice-box">
-          送信した日記は、すでに交換相手へ渡る準備に入っています。内容の編集・削除はできません。
+          {matched
+            ? "あなたの日記は匿名の相手へ渡りました。内容の編集・削除はできません。"
+            : "意味の近い日記を探すためにプールへ保存しました。時間による締め切りはありません。"}
         </div>
+        {matched && state.receivedDiary && (
+          <div className="received-diary">
+            <span className="status-label">だれかから届いた日記</span>
+            <p>{state.receivedDiary.body}</p>
+            {state.receivedDiary.imageUrl ? (
+              <Image
+                alt="匿名の相手が添えた写真"
+                className="received-diary-image"
+                height={900}
+                src={state.receivedDiary.imageUrl}
+                unoptimized
+                width={1200}
+              />
+            ) : state.receivedDiary.hasImage ? (
+              <p className="received-diary-image-note">写真が添えられています。</p>
+            ) : null}
+          </div>
+        )}
         <div className="submitted-copy">
           <span className="status-label">あなたが送った日記</span>
           <p>{body}</p>
@@ -148,6 +172,38 @@ export function DiaryForm({
               resetClientErrors();
             }}
           />
+        </div>
+
+        <div className="form-section">
+          <label className="field-label" htmlFor="diary-category">
+            日記のカテゴリ
+          </label>
+          <select
+            className="diary-category-select"
+            id="diary-category"
+            name="category"
+            value={category}
+            disabled={isPending}
+            required
+            onChange={(event) => {
+              setCategory(event.target.value);
+              resetClientErrors();
+            }}
+          >
+            <option value="">選択してください</option>
+            {DIARY_CATEGORIES.map((value) => (
+              <option key={value} value={value}>
+                {{
+                  daily: "日常",
+                  work_school: "仕事・学業",
+                  relationships: "人間関係",
+                  hobbies: "趣味",
+                  wellbeing: "心と体",
+                  other: "その他",
+                }[value]}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="form-section">

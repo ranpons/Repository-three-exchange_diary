@@ -217,6 +217,7 @@ export async function submitDiaryEntry(
 
   const validation = validateEntry({
     body,
+    category: "other",
     image: imageMetadata(image),
     privacyAcknowledged,
   });
