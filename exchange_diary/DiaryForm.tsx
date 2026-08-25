@@ -48,6 +48,7 @@ export function DiaryForm({
     () =>
       validateEntry({
         body,
+        category: "other",
         image:
           image === null
             ? null
